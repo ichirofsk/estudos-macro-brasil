@@ -8,16 +8,26 @@
       <a href="{{ '/panorama/brasil/' | relative_url }}"><strong>Panorama</strong></a>
       <a href="{{ '/noticias/' | relative_url }}">Notícias</a>
       <a href="{{ '/briefings/' | relative_url }}">Briefings</a>
-      <details class="nav-group">
-        <summary>Dossiês</summary>
-        <div class="nav-group__menu">
-          <a href="{{ '/dossies/juros/' | relative_url }}">Juros</a>
-          <a href="{{ '/dossies/cambio/' | relative_url }}">Câmbio</a>
-          <a href="{{ '/dossies/inflacao/' | relative_url }}">Inflação</a>
-          <a href="{{ '/dossies/fiscal/' | relative_url }}">Fiscal</a>
+      {%- assign em_dossie = page.url | slice: 0, 9 -%}
+      <details class="nav-group{% if em_dossie == '/dossies/' or page.url == '/family-office/' %} is-current{% endif %}">
+        <summary aria-haspopup="true">Dossiês<span class="nav-group__chev" aria-hidden="true"></span></summary>
+        <div class="nav-group__menu" role="menu">
+          <p class="nav-group__eyebrow">Telas de estudo</p>
+          {%- assign temas = "juros|Juros|Selic, curva DI e juros reais;cambio|Câmbio|Real, dólar e fluxo externo;inflacao|Inflação|IPCA, núcleos e expectativas;fiscal|Fiscal|Dívida, primário e arcabouço" | split: ";" -%}
+          {%- for t in temas -%}
+          {%- assign p = t | split: "|" -%}
+          {%- capture url %}/dossies/{{ p[0] }}/{% endcapture %}
+          <a role="menuitem" href="{{ url | relative_url }}"{% if page.url == url %} aria-current="page"{% endif %}>
+            <span class="nav-group__title">{{ p[1] }}</span>
+            <span class="nav-group__desc">{{ p[2] }}</span>
+          </a>
+          {%- endfor %}
+          <a role="menuitem" class="nav-group__guide" href="{{ '/family-office/' | relative_url }}"{% if page.url == '/family-office/' %} aria-current="page"{% endif %}>
+            <span class="nav-group__title">Family office</span>
+            <span class="nav-group__desc">A lente de alocação que guia o caderno</span>
+          </a>
         </div>
       </details>
-      <a href="{{ '/family-office/' | relative_url }}">Family office</a>
       <a href="{{ '/metodologia/' | relative_url }}">Método</a>
       <button class="theme-toggle" type="button" aria-label="Alternar tema claro/escuro" title="Tema">◐</button>
     </nav>

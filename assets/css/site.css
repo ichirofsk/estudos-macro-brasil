@@ -57,17 +57,36 @@ a:hover { color: var(--accent); }
 .nav { display: flex; gap: 1.1rem; align-items: center; font-family: var(--sans); font-size: .82rem; letter-spacing: .02em; flex-wrap: wrap; }
 .nav a { text-decoration: none; color: var(--ink-2); }
 .nav a:hover { color: var(--accent); }
-/* menu colapsável "Dossiês" */
+/* menu "Dossiês": item do menu com chevron e painel flutuante */
 .nav-group { position: relative; }
-.nav-group > summary { list-style: none; cursor: pointer; color: var(--ink-2); user-select: none; }
-.nav-group > summary::-webkit-details-marker { display: none; }
-.nav-group > summary::after { content: "▾"; font-size: .7em; margin-left: .3em; display: inline-block; transition: transform .15s; }
-.nav-group[open] > summary::after { transform: rotate(180deg); }
-.nav-group > summary:hover, .nav-group[open] > summary { color: var(--accent); }
-.nav-group__menu { position: absolute; top: calc(100% + .5rem); left: -.75rem; z-index: 20; min-width: 9rem;
-  display: flex; flex-direction: column; gap: .15rem; padding: .5rem .75rem; background: var(--paper);
-  border: 1px solid var(--rule); box-shadow: 0 6px 18px rgba(0,0,0,.08); }
-.nav-group__menu a { padding: .25rem 0; white-space: nowrap; }
+.nav-group > summary { list-style: none; cursor: pointer; color: var(--ink-2); user-select: none;
+  display: inline-flex; align-items: center; gap: .35rem; }
+.nav-group > summary::-webkit-details-marker, .nav-group > summary::marker { display: none; content: ""; }
+.nav-group__chev { width: .38rem; height: .38rem; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg); transition: transform .18s ease; opacity: .7; }
+.nav-group[open] .nav-group__chev { transform: translateY(1px) rotate(-135deg); }
+.nav-group > summary:hover, .nav-group[open] > summary, .nav-group.is-current > summary { color: var(--accent); }
+.nav-group > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.nav-group__menu { position: absolute; top: calc(100% + .9rem); right: 0; z-index: 30; width: 17.5rem; max-width: calc(100vw - 2rem);
+  padding: .55rem; background: var(--paper); border: 1px solid var(--rule); border-top: 2px solid var(--accent);
+  box-shadow: 0 14px 34px rgba(0,0,0,.14), 0 2px 6px rgba(0,0,0,.06); animation: navGroupIn .14s ease-out; }
+@keyframes navGroupIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.nav-group__eyebrow { margin: .2rem .6rem .45rem; font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+.nav .nav-group__menu a { display: block; padding: .5rem .6rem; border-left: 2px solid transparent; color: var(--ink); }
+.nav .nav-group__menu a + a { border-top: 1px solid var(--grid); }
+.nav .nav-group__menu a:hover, .nav .nav-group__menu a:focus-visible { background: var(--paper-2); border-left-color: var(--accent); outline: none; }
+.nav .nav-group__menu a[aria-current="page"] { border-left-color: var(--accent); }
+.nav .nav-group__menu a[aria-current="page"] .nav-group__title { color: var(--accent); }
+.nav-group__title { display: block; font-family: var(--serif); font-size: 1rem; font-weight: 600; line-height: 1.25; }
+.nav .nav-group__menu a.nav-group__guide { border-top: 1px solid var(--rule); margin-top: .3rem; padding-top: .65rem; }
+.nav-group__desc { display: block; font-size: .74rem; color: var(--ink-3); letter-spacing: .01em; margin-top: .1rem; }
+@media (max-width: 720px) {
+  .nav-group[open] { flex-basis: 100%; }
+  .nav-group__menu { position: static; width: auto; margin-top: .6rem; box-shadow: none; animation: none;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0; padding: .35rem; }
+  .nav-group__eyebrow, .nav .nav-group__menu a.nav-group__guide { grid-column: 1 / -1; }
+  .nav .nav-group__menu a + a { border-top: 0; }
+}
 @media print { .nav-group { display: none; } }
 .theme-toggle { background: none; border: 1px solid var(--rule); color: var(--ink-2); border-radius: 50%; width: 1.9rem; height: 1.9rem; cursor: pointer; font-size: .9rem; }
 
