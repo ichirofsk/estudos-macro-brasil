@@ -16,7 +16,7 @@ herdr/
 │   ├── 05-designer.md       Claude: gráficos, painel e conferência visual
 │   └── 06-noticias.md       Claude: 2 matérias do dia em _noticias/
 └── scripts/
-    ├── rodar-fluxo.ps1      orquestrador (cria o workspace, dispara e espera cada etapa)
+    ├── rodar-fluxo.ps1      orquestrador (abre a aba da rodada, dispara e espera cada etapa)
     └── agendar-briefing.ps1 agenda o briefing toda segunda às 06:30
 ```
 
@@ -104,9 +104,23 @@ cd $HOME\estudos-macro-brasil
 .\herdr\scripts\agendar-briefing.ps1
 ```
 
-O script cria o workspace `macro-AAAA-MM-DD` com cinco painéis. Você pode acompanhar cada agente
-trabalhando, conversar com ele no painel ou corrigir o rumo; o orquestrador só segue quando o
-marcador `.ok` aparece.
+Tudo acontece no workspace **`caderno-macro`** do herdr (o script cria se não existir e não mexe em
+nenhum outro workspace). Cada rodada abre uma aba nova, `rodada <modo> HHMM`, com um painel por
+agente; os agentes ganham nomes como `batedor-1930`, para não colidir com rodadas anteriores. Ao
+começar, o script fecha as abas `rodada ...` antigas que não têm agente trabalhando. Você pode
+acompanhar cada agente, conversar com ele no painel ou corrigir o rumo; o orquestrador só segue
+quando o marcador `.ok` aparece.
+
+Na primeira vez que cada agente abre nesta pasta, o script responde sozinho ao "confiar nesta
+pasta?" do Claude e do Gemini. Se algum agente estiver sem login, o script para e diz em qual
+painel entrar.
+
+**Antes da primeira rodada real**, rode a checagem: ela abre Grok, Gemini, Claude i12 e Claude
+numa aba de teste, confere se todos ficaram prontos e fecha, sem enviar prompt (não gasta créditos):
+
+```powershell
+.\rodar.cmd -SoChecar
+```
 
 ## Notícias diárias na nuvem
 
@@ -117,14 +131,15 @@ preferir rodar só pelo herdr, peça para desativar a rotina.
 ## Ajustes comuns
 
 - **Mais autonomia ou mais controle.** Os argumentos de cada agente estão em `agentes.json`. Por
-  padrão o Claude roda com `--permission-mode acceptEdits` (edita arquivos sem perguntar, mas pede
-  permissão para comandos) e o Gemini com `--approval-mode auto_edit`.
-- **Trocar o modelo de um papel.** Mude `kind` e `comando` em `agentes.json`. O herdr detecta
-  Claude Code, Grok CLI, Gemini CLI, Codex, OpenCode e outros.
-- **Se `herdr agent start` não reconhecer um tipo**, o script digita o `comando` no painel como
-  alternativa. Para conferir o que o herdr está vendo: `herdr agent explain w1:p1 --json`.
+  padrão Grok e Claude rodam com `--permission-mode acceptEdits` (editam arquivos sem perguntar),
+  o Claude também pode usar WebFetch/WebSearch sem perguntar e o Gemini roda com
+  `--approval-mode auto_edit` liberando `web_fetch` e `google_search`. Qualquer outro comando
+  pede aprovação: o script avisa no terminal e espera você aprovar no painel.
+- **Trocar o modelo de um papel.** Mude `kind` em `agentes.json` (é o tipo que o herdr reconhece
+  e o executável). Tipos aceitos: `herdr agent` lista todos.
+- **Outro workspace.** `-Workspace nome` usa (ou cria) outro workspace do herdr.
+- **Para ver o que o herdr está vendo num painel:** `herdr agent explain <painel> --json` e
+  `herdr pane read <painel> --source visible`.
 - **Tempo limite** por etapa: `-TimeoutMinutos 60`.
 
-> O orquestrador foi testado com um herdr simulado (mesmos comandos e formato JSON da
-> [referência de CLI](https://herdr.dev/tui/docs/cli-reference/)). Na primeira rodada real,
-> acompanhe os painéis: se alguma flag de agente mudar de versão, ajuste em `agentes.json`.
+> Testado no herdr 0.9.5 (Windows) com Grok Build 1.0, Gemini CLI 0.74 e Claude Code 2.1.

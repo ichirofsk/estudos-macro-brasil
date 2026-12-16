@@ -21,5 +21,5 @@ delivery = "herdr"
 [[keys.command]]
 key = "prefix+alt+m"
 type = "popup"
-command = "pwsh -NoProfile -File C:\\Users\\SEU_USUARIO\\estudos-macro-brasil\\herdr\\scripts\\rodar-fluxo.ps1 -Modo briefing"
+command = "C:\\Users\\SEU_USUARIO\\caderno-macro\\rodar.cmd -Modo briefing"
 description = "Caderno Macro: briefing semanal"

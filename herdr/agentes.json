@@ -1,9 +1,11 @@
 {
-  "_comentario": "Um agente por painel do herdr. 'kind' é o tipo de agente que o herdr reconhece (claude, grok, gemini). 'args' vai depois de '--' no 'herdr agent start'. 'env' é aplicado ao painel. Se 'herdr agent start' falhar, o orquestrador digita 'comando' no painel.",
+  "_comentario": "Um agente por painel do herdr. 'kind' é o tipo que o herdr reconhece (claude, grok, gemini) e também o executável. 'args' vai depois de '--' no 'herdr agent start'. 'env' é aplicado ao painel (não vale para o batedor, que usa o painel raiz da aba). Grok e Claude editam arquivos sem pedir (acceptEdits); Claude e Gemini buscam na web sem pedir; qualquer outro comando pede aprovação no herdr.",
   "batedor": {
     "kind": "grok",
-    "args": [],
-    "comando": "grok",
+    "args": [
+      "--permission-mode",
+      "acceptEdits"
+    ],
     "env": {},
     "prompt": "herdr/prompts/01-batedor.md",
     "saida": "01-noticias.md"
@@ -12,9 +14,10 @@
     "kind": "gemini",
     "args": [
       "--approval-mode",
-      "auto_edit"
+      "auto_edit",
+      "--allowed-tools",
+      "web_fetch,google_search"
     ],
-    "comando": "gemini --approval-mode auto_edit",
     "env": {},
     "prompt": "herdr/prompts/02-pesquisador.md",
     "saida": "02-fontes.md"
@@ -23,9 +26,10 @@
     "kind": "claude",
     "args": [
       "--permission-mode",
-      "acceptEdits"
+      "acceptEdits",
+      "--allowedTools",
+      "WebFetch,WebSearch"
     ],
-    "comando": "claude --permission-mode acceptEdits",
     "env": {
       "CLAUDE_CONFIG_DIR": "%USERPROFILE%\\.claude-i12"
     },
@@ -36,9 +40,10 @@
     "kind": "claude",
     "args": [
       "--permission-mode",
-      "acceptEdits"
+      "acceptEdits",
+      "--allowedTools",
+      "WebFetch,WebSearch"
     ],
-    "comando": "claude --permission-mode acceptEdits",
     "env": {},
     "prompt": "herdr/prompts/04-redator.md",
     "saida": "04-redacao.md"
@@ -47,9 +52,10 @@
     "kind": "claude",
     "args": [
       "--permission-mode",
-      "acceptEdits"
+      "acceptEdits",
+      "--allowedTools",
+      "WebFetch,WebSearch"
     ],
-    "comando": "claude --permission-mode acceptEdits",
     "env": {},
     "prompt": "herdr/prompts/05-designer.md",
     "saida": "05-design.md"
@@ -58,9 +64,10 @@
     "kind": "claude",
     "args": [
       "--permission-mode",
-      "acceptEdits"
+      "acceptEdits",
+      "--allowedTools",
+      "WebFetch,WebSearch"
     ],
-    "comando": "claude --permission-mode acceptEdits",
     "env": {},
     "prompt": "herdr/prompts/06-noticias.md",
     "saida": "06-noticias.md"
