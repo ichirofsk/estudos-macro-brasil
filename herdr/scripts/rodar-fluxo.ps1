@@ -28,12 +28,17 @@
 [CmdletBinding()]
 param(
   [ValidateSet('briefing', 'dossie', 'panorama', 'noticias')] [string] $Modo = 'briefing',
-  [ValidateSet('juros', 'cambio', 'inflacao', 'fiscal')] [string[]] $Temas = @('juros', 'cambio', 'inflacao', 'fiscal'),
+  [string[]] $Temas = @('juros', 'cambio', 'inflacao', 'fiscal'),
   [switch] $Publicar,
   [int] $TimeoutMinutos = 45
 )
 
 $ErrorActionPreference = 'Stop'
+# aceita -Temas juros,fiscal  ou  -Temas "juros,fiscal"  (inclusive via rodar.cmd)
+$Temas = @($Temas | ForEach-Object { $_ -split '[,; ]+' } | Where-Object { $_ } | ForEach-Object { $_.Trim().ToLower() })
+$validos = @('juros', 'cambio', 'inflacao', 'fiscal')
+$invalidos = @($Temas | Where-Object { $validos -notcontains $_ })
+if ($invalidos.Count -gt 0) { throw "Tema(s) inválido(s): $($invalidos -join ', '). Use: $($validos -join ', ')." }
 # UTF-8 para acentos nos prompts enviados ao herdr (Windows PowerShell 5.1 usa outra codificação por padrão)
 $OutputEncoding = [System.Text.UTF8Encoding]::new($false)
 [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
