@@ -1,0 +1,18 @@
+---
+layout: default
+title: Briefings
+---
+<div class="home">
+  <div class="home__eyebrow">Arquivo</div>
+  <h1 class="home__title" style="font-size:2.6rem">Briefings semanais</h1>
+  <p class="home__lede">Publicados toda segunda de manhã: o que aconteceu, o que vem na semana e uma pergunta para fixar.</p>
+  <ul class="list" style="margin-top:2rem">
+    {% assign bs = site.briefings | sort: "atualizado" | reverse %}
+    {% for b in bs %}
+    <li>
+      <time>{{ b.atualizado | date: "%d/%m/%Y" }}</time>
+      <div><a href="{{ b.url | relative_url }}">{{ b.title }}</a><p>{{ b.semana }} · {{ b.dek }}</p></div>
+    </li>
+    {% endfor %}
+  </ul>
+</div>

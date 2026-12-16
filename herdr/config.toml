@@ -1,0 +1,25 @@
+# Trecho sugerido para o config do herdr no Windows: %APPDATA%\herdr\config.toml
+# Copie o que fizer sentido para o seu arquivo (não substitua o arquivo inteiro).
+# Referência: https://herdr.dev/tui/docs/configuration/
+
+onboarding = false
+
+[session]
+# retoma os agentes do fluxo se o servidor do herdr reiniciar
+resume_agents_on_restore = true
+
+[ui]
+status_indicators = "symbols"
+window_title = "{hostname}: {workspace}"
+
+[ui.toast]
+# avisa dentro do herdr quando um agente termina ou fica bloqueado pedindo aprovação
+delivery = "herdr"
+
+# Atalho: prefixo + alt+m roda o briefing semanal num popup.
+# Ajuste o caminho do repositório.
+[[keys.command]]
+key = "prefix+alt+m"
+type = "popup"
+command = "pwsh -NoProfile -File C:\\Users\\SEU_USUARIO\\estudos-macro-brasil\\herdr\\scripts\\rodar-fluxo.ps1 -Modo briefing"
+description = "Caderno Macro: briefing semanal"

@@ -1,0 +1,50 @@
+---
+layout: default
+body_class: home-page
+---
+<div class="home">
+  <section class="home__hero">
+    <div>
+      <div class="home__eyebrow">Caderno de estudos · macro Brasil</div>
+      <h1 class="home__title">Juros, câmbio, inflação e <em>a conta fiscal</em>, explicados a partir dos dados de hoje.</h1>
+      <p class="home__lede">Quatro dossiês de base e um briefing toda segunda de manhã. Cada página junta o conceito, o retrato atual do Brasil, o que o mercado precifica, um glossário e perguntas de autoavaliação, com fontes primárias linkadas. Qualquer página, ou qualquer seção dela, sai em PDF.</p>
+    </div>
+    <aside class="dashboard" aria-label="Painel">
+      <div class="dashboard__title"><span>Painel</span><span>{{ site.data.painel.atualizado }}</span></div>
+      {% for i in site.data.painel.itens %}
+      <div class="dash-row">
+        <span class="dash-row__label">{{ i.label }}</span>
+        <span class="dash-row__value">{{ i.valor }}</span>
+        <span class="dash-row__note">{{ i.nota }}</span>
+      </div>
+      {% endfor %}
+    </aside>
+  </section>
+
+  <div class="section-head"><h2>Dossiês de base</h2><span>Leitura de 15 a 20 minutos cada</span></div>
+  <div class="cards">
+    {% assign ds = site.dossies | sort: "ordem" %}
+    {% for d in ds %}
+    <a class="card" href="{{ d.url | relative_url }}">
+      <span class="card__num">DOSSIÊ {{ d.numero | prepend: '0' | slice: -2, 2 }}</span>
+      <span class="card__title">{{ d.title | split: ':' | first }}</span>
+      <span class="card__dek">{{ d.title | split: ': ' | last }}</span>
+      <span class="card__stat">{{ d.card_stat }}</span>
+    </a>
+    {% endfor %}
+  </div>
+
+  <div class="section-head"><h2>Briefings semanais</h2><span><a href="{{ '/briefings/' | relative_url }}">Arquivo completo</a></span></div>
+  <ul class="list">
+    {% assign bs = site.briefings | sort: "atualizado" | reverse %}
+    {% for b in bs limit: 6 %}
+    <li>
+      <time>{{ b.atualizado | date: "%d/%m/%Y" }}</time>
+      <div><a href="{{ b.url | relative_url }}">{{ b.title }}</a><p>{{ b.semana }}</p></div>
+    </li>
+    {% endfor %}
+  </ul>
+
+  <div class="section-head"><h2>Como este caderno é feito</h2><span><a href="{{ '/metodologia/' | relative_url }}">Método completo</a></span></div>
+  <p class="home__lede" style="font-size:1rem">Cinco agentes rodam no herdr, no terminal: um batedor de notícias (Grok) varre as últimas 72 horas, um pesquisador (Gemini) vai às fontes primárias, um curador (Claude, segunda conta) deduplica e confere números, um professor (Claude) escreve e um designer atualiza gráficos e painel. A revisão final é humana.</p>
+</div>

@@ -1,0 +1,43 @@
+{
+  "_comentario": "Um agente por painel do herdr. 'kind' é o tipo de agente que o herdr reconhece (claude, grok, gemini). 'args' vai depois de '--' no 'herdr agent start'. 'env' é aplicado ao painel. Se 'herdr agent start' falhar, o orquestrador digita 'comando' no painel.",
+  "batedor": {
+    "kind": "grok",
+    "args": [],
+    "comando": "grok",
+    "env": {},
+    "prompt": "herdr/prompts/01-batedor.md",
+    "saida": "01-noticias.md"
+  },
+  "pesquisador": {
+    "kind": "gemini",
+    "args": ["--approval-mode", "auto_edit"],
+    "comando": "gemini --approval-mode auto_edit",
+    "env": {},
+    "prompt": "herdr/prompts/02-pesquisador.md",
+    "saida": "02-fontes.md"
+  },
+  "curador": {
+    "kind": "claude",
+    "args": ["--permission-mode", "acceptEdits"],
+    "comando": "claude --permission-mode acceptEdits",
+    "env": { "CLAUDE_CONFIG_DIR": "%USERPROFILE%\\.claude-i12" },
+    "prompt": "herdr/prompts/03-curador.md",
+    "saida": "03-curadoria.md"
+  },
+  "redator": {
+    "kind": "claude",
+    "args": ["--permission-mode", "acceptEdits"],
+    "comando": "claude --permission-mode acceptEdits",
+    "env": {},
+    "prompt": "herdr/prompts/04-redator.md",
+    "saida": "04-redacao.md"
+  },
+  "designer": {
+    "kind": "claude",
+    "args": ["--permission-mode", "acceptEdits"],
+    "comando": "claude --permission-mode acceptEdits",
+    "env": {},
+    "prompt": "herdr/prompts/05-designer.md",
+    "saida": "05-design.md"
+  }
+}

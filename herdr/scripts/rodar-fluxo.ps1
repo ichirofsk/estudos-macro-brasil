@@ -1,0 +1,161 @@
+<#
+.SYNOPSIS
+  Orquestra o fluxo multiagente do Caderno Macro Brasil dentro do herdr.
+
+.DESCRIPTION
+  Cria um workspace no herdr com cinco painéis (batedor/Grok, pesquisador/Gemini,
+  curador/Claude i12, redator/Claude, designer/Claude), envia a cada agente o seu prompt
+  e espera cada etapa terminar. Etapas 1 e 2 rodam em paralelo; 3, 4 e 5 em sequência.
+  Cada agente grava um arquivo em pipeline\AAAA-MM-DD\ e um marcador .ok ao terminar.
+
+.PARAMETER Modo
+  briefing (padrão): gera o briefing semanal em _briefings\.
+  dossie: atualiza os dossiês dos temas escolhidos em _dossies\.
+
+.PARAMETER Temas
+  juros, cambio, inflacao, fiscal (padrão: todos).
+
+.PARAMETER Publicar
+  Ao final, faz commit e push para o GitHub (o GitHub Pages publica sozinho).
+  Sem esta opção, o script só mostra o diff para você revisar.
+
+.EXAMPLE
+  .\herdr\scripts\rodar-fluxo.ps1 -Modo briefing -Publicar
+  .\herdr\scripts\rodar-fluxo.ps1 -Modo dossie -Temas juros,fiscal
+#>
+[CmdletBinding()]
+param(
+  [ValidateSet('briefing', 'dossie')] [string] $Modo = 'briefing',
+  [ValidateSet('juros', 'cambio', 'inflacao', 'fiscal')] [string[]] $Temas = @('juros', 'cambio', 'inflacao', 'fiscal'),
+  [switch] $Publicar,
+  [int] $TimeoutMinutos = 45
+)
+
+$ErrorActionPreference = 'Stop'
+$Repo = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
+$Hoje = Get-Date -Format 'yyyy-MM-dd'
+$Pasta = Join-Path $Repo "pipeline\$Hoje"
+New-Item -ItemType Directory -Force -Path $Pasta | Out-Null
+$Agentes = Get-Content (Join-Path $Repo 'herdr\agentes.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+$TimeoutMs = $TimeoutMinutos * 60 * 1000
+
+function Write-Etapa($msg) { Write-Host ("[{0}] {1}" -f (Get-Date -Format 'HH:mm:ss'), $msg) -ForegroundColor Cyan }
+
+function Invoke-Herdr {
+  param([Parameter(ValueFromRemainingArguments = $true)] [string[]] $HArgs)
+  $out = & herdr @HArgs 2>&1 | Out-String
+  if ($LASTEXITCODE -ne 0) { throw "herdr $($HArgs -join ' ') falhou:`n$out" }
+  return $out
+}
+
+function Get-EnvArgs($agente) {
+  $list = @()
+  if ($agente.env) {
+    foreach ($p in $agente.env.PSObject.Properties) {
+      $list += '--env'
+      $list += ('{0}={1}' -f $p.Name, [Environment]::ExpandEnvironmentVariables($p.Value))
+    }
+  }
+  return $list
+}
+
+function Start-Agente($nome, $pane) {
+  $a = $Agentes.$nome
+  $argsStart = @('agent', 'start', $nome, '--kind', $a.kind, '--pane', $pane)
+  if ($a.args -and $a.args.Count -gt 0) { $argsStart += '--'; $argsStart += $a.args }
+  try {
+    Invoke-Herdr @argsStart | Out-Null
+  } catch {
+    Write-Warning "agent start falhou para $nome; digitando o comando no painel. ($_)"
+    Invoke-Herdr pane run $pane $a.comando | Out-Null
+    Start-Sleep -Seconds 8
+  }
+}
+
+function Send-Prompt($nome, $pane) {
+  $a = $Agentes.$nome
+  $temasTxt = $Temas -join ', '
+  $texto = "Hoje é $Hoje. Modo: $Modo. Temas: $temasTxt. Pasta da rodada: pipeline/$Hoje/. " +
+           "Leia herdr/prompts/00-regras-comuns.md e depois $($a.prompt) e execute a tarefa. " +
+           "Grave a saída em pipeline/$Hoje/$($a.saida) e, por último, o marcador pipeline/$Hoje/$($a.saida).ok."
+  Invoke-Herdr agent prompt $pane $texto | Out-Null
+}
+
+function Wait-Agente($nome, $pane) {
+  $ok = Join-Path $Pasta ($Agentes.$nome.saida + '.ok')
+  $limite = (Get-Date).AddMilliseconds($TimeoutMs)
+  while (-not (Test-Path $ok)) {
+    if ((Get-Date) -gt $limite) { throw "Tempo esgotado esperando $nome ($pane)." }
+    # espera o agente parar de trabalhar (pronto ou bloqueado pedindo aprovação)
+    try { Invoke-Herdr agent wait $pane --until done --until idle --until blocked --timeout 120000 | Out-Null } catch { }
+    $estado = ''
+    try { $estado = Invoke-Herdr agent explain $pane --json } catch { }
+    if ($estado -match '"blocked"') {
+      Write-Warning "$nome está BLOQUEADO pedindo aprovação no painel $pane. Aprove no herdr; continuo esperando."
+      Start-Sleep -Seconds 20
+    } elseif (-not (Test-Path $ok)) {
+      Start-Sleep -Seconds 10
+    }
+  }
+  Write-Etapa "$nome terminou -> $($Agentes.$nome.saida)"
+}
+
+# ---------------------------------------------------------------- layout
+Write-Etapa "Criando workspace no herdr (modo $Modo, temas: $($Temas -join ', '))"
+$ws = Invoke-Herdr workspace create --cwd $Repo --label "macro-$Hoje" --focus | ConvertFrom-Json
+$pBatedor = $ws.result.root_pane.pane_id
+
+function New-Pane($de, $direcao, $nome) {
+  $splitArgs = @('pane', 'split', $de, '--direction', $direcao, '--cwd', $Repo, '--no-focus') + (Get-EnvArgs $Agentes.$nome)
+  return ((Invoke-Herdr @splitArgs) | ConvertFrom-Json).result.pane.pane_id
+}
+$pPesquisador = New-Pane $pBatedor 'right' 'pesquisador'
+$pCurador     = New-Pane $pBatedor 'down'  'curador'
+$pRedator     = New-Pane $pPesquisador 'down' 'redator'
+$pDesigner    = New-Pane $pRedator 'right' 'designer'
+
+$Paineis = [ordered]@{
+  batedor = $pBatedor; pesquisador = $pPesquisador; curador = $pCurador; redator = $pRedator; designer = $pDesigner
+}
+$Paineis.GetEnumerator() | ForEach-Object { Write-Etapa ("  {0,-12} {1}" -f $_.Key, $_.Value) }
+
+foreach ($n in $Paineis.Keys) { Start-Agente $n $Paineis[$n] }
+Start-Sleep -Seconds 5
+
+# ---------------------------------------------------------------- etapas 1 e 2 (paralelo)
+Write-Etapa 'Etapa 1+2: batedor (Grok) e pesquisador (Gemini) em paralelo'
+Send-Prompt 'batedor' $pBatedor
+Send-Prompt 'pesquisador' $pPesquisador
+Wait-Agente 'batedor' $pBatedor
+Wait-Agente 'pesquisador' $pPesquisador
+
+# ---------------------------------------------------------------- etapa 3
+Write-Etapa 'Etapa 3: curador (Claude i12)'
+Send-Prompt 'curador' $pCurador
+Wait-Agente 'curador' $pCurador
+
+# ---------------------------------------------------------------- etapa 4
+Write-Etapa 'Etapa 4: professor e redator (Claude)'
+Send-Prompt 'redator' $pRedator
+Wait-Agente 'redator' $pRedator
+
+# ---------------------------------------------------------------- etapa 5
+Write-Etapa 'Etapa 5: designer (Claude)'
+Send-Prompt 'designer' $pDesigner
+Wait-Agente 'designer' $pDesigner
+
+# ---------------------------------------------------------------- revisão e publicação
+Push-Location $Repo
+try {
+  git add -A _dossies _briefings _data assets pipeline index.html | Out-Null
+  Write-Etapa 'Mudanças desta rodada:'
+  git --no-pager diff --cached --stat
+  if ($Publicar) {
+    $msg = if ($Modo -eq 'briefing') { "Briefing semanal $Hoje" } else { "Atualiza dossiês ($($Temas -join ', ')) $Hoje" }
+    git commit -m $msg | Out-Null
+    git push
+    Write-Etapa 'Publicado. O GitHub Pages atualiza em 1 a 2 minutos.'
+  } else {
+    Write-Etapa 'Revise as mudanças (git diff --cached). Para publicar: git commit -m "..." ; git push'
+  }
+} finally { Pop-Location }

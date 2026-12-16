@@ -1,0 +1,32 @@
+title: "Caderno Macro Brasil"
+subtitle: "Juros, câmbio, inflação e dinâmica fiscal"
+description: "Dossiês e briefings semanais de macroeconomia brasileira, produzidos por um fluxo multiagente (Grok, Gemini, Claude) no herdr."
+author: "Evandro Ichiro Fuse Sakai"
+lang: pt-BR
+baseurl: "/estudos-macro-brasil"
+url: "https://ichirofsk.github.io"
+markdown: kramdown
+kramdown:
+  input: GFM
+  auto_ids: true
+  hard_wrap: false
+timezone: America/Sao_Paulo
+collections:
+  dossies:
+    output: true
+    permalink: /dossies/:name/
+  briefings:
+    output: true
+    permalink: /briefings/:name/
+defaults:
+  - scope: { path: "", type: dossies }
+    values: { layout: dossie, kind: "Dossiê" }
+  - scope: { path: "", type: briefings }
+    values: { layout: dossie, kind: "Briefing semanal" }
+exclude:
+  - herdr/
+  - pipeline/
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor/

@@ -1,0 +1,40 @@
+---
+layout: default
+body_class: article
+---
+<article class="doc" data-doc-title="{{ page.title | escape }}">
+  <header class="doc__header">
+    <div class="doc__kicker">
+      <span class="kicker">{{ page.kind }}{% if page.numero %} nº {{ page.numero }}{% endif %}</span>
+      <span class="kicker kicker--muted">Dados até {{ page.atualizado | date: "%d/%m/%Y" }}</span>
+    </div>
+    <h1 class="doc__title">{{ page.title }}</h1>
+    {% if page.dek %}<p class="doc__dek">{{ page.dek }}</p>{% endif %}
+    <div class="doc__meta">
+      <span>Por {{ page.autoria | default: "Fluxo multiagente · revisão de Evandro Sakai" }}</span>
+      <span class="doc__actions no-print">
+        <button type="button" class="btn btn--primary" data-export="all">Exportar PDF</button>
+        <button type="button" class="btn" data-export="pick">Escolher seções…</button>
+      </span>
+    </div>
+  </header>
+  {% include figures.html items=page.figuras %}
+  <div class="doc__body">
+    <aside class="toc no-print" aria-label="Sumário"><div class="toc__title">Neste dossiê</div><ol class="toc__list"></ol></aside>
+    <div class="prose">
+      {{ content }}
+    </div>
+  </div>
+  <div class="print-footer print-only">{{ site.title }} · {{ page.title }} · gerado em <span class="print-date"></span> · {{ site.url }}{{ page.url | relative_url }}</div>
+</article>
+<dialog class="picker" id="picker">
+  <form method="dialog">
+    <h2>Exportar seções em PDF</h2>
+    <p>Marque o que entra no PDF. O navegador abre a janela de impressão: escolha <strong>Salvar como PDF</strong>.</p>
+    <div class="picker__list"></div>
+    <div class="picker__actions">
+      <button value="cancel" class="btn">Cancelar</button>
+      <button value="ok" class="btn btn--primary" id="picker-ok">Gerar PDF</button>
+    </div>
+  </form>
+</dialog>

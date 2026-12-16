@@ -1,0 +1,12 @@
+{% if include.items %}
+<section class="figures" aria-label="Números-chave">
+  {% for f in include.items %}
+  <div class="figure-tile">
+    <div class="figure-tile__label">{{ f.label }}</div>
+    <div class="figure-tile__value">{{ f.valor }}</div>
+    {% if f.nota %}<div class="figure-tile__note">{{ f.nota }}</div>{% endif %}
+    {% if f.fonte %}<div class="figure-tile__src">{% if f.url %}<a href="{{ f.url }}">{{ f.fonte }}</a>{% else %}{{ f.fonte }}{% endif %}</div>{% endif %}
+  </div>
+  {% endfor %}
+</section>
+{% endif %}
