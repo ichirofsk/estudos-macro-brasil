@@ -13,7 +13,8 @@ herdr/
 │   ├── 02-pesquisador.md    Gemini: fontes primárias (BCB, IBGE, Tesouro, IFI, B3)
 │   ├── 03-curador.md        Claude i12: deduplica, confere números, nota de relevância
 │   ├── 04-redator.md        Claude: escreve dossiês e o briefing
-│   └── 05-designer.md       Claude: gráficos, painel e conferência visual
+│   ├── 05-designer.md       Claude: gráficos, painel e conferência visual
+│   └── 06-noticias.md       Claude: 2 matérias do dia em _noticias/
 └── scripts/
     ├── rodar-fluxo.ps1      orquestrador (cria o workspace, dispara e espera cada etapa)
     └── agendar-briefing.ps1 agenda o briefing toda segunda às 06:30
@@ -89,6 +90,12 @@ cd $HOME\estudos-macro-brasil
 # atualizar dois dossiês e já publicar
 .\herdr\scripts\rodar-fluxo.ps1 -Modo dossie -Temas juros,fiscal -Publicar
 
+# atualizar o panorama Brasil/Internacional
+.\herdr\scripts\rodar-fluxo.ps1 -Modo panorama -Publicar
+
+# 2 notícias do dia (Grok + Claude), revisar e publicar
+.\herdr\scripts\rodar-fluxo.ps1 -Modo noticias
+
 # agendar o briefing de segunda às 06:30 (publica sozinho)
 .\herdr\scripts\agendar-briefing.ps1
 ```
@@ -96,6 +103,12 @@ cd $HOME\estudos-macro-brasil
 O script cria o workspace `macro-AAAA-MM-DD` com cinco painéis. Você pode acompanhar cada agente
 trabalhando, conversar com ele no painel ou corrigir o rumo; o orquestrador só segue quando o
 marcador `.ok` aparece.
+
+## Notícias diárias na nuvem
+
+Além do modo `noticias` local, uma rotina agendada no Claude (na nuvem) publica as 2 notícias do
+dia em todo dia útil, mesmo com o PC desligado, seguindo `herdr/prompts/06-noticias.md`. Se você
+preferir rodar só pelo herdr, peça para desativar a rotina.
 
 ## Ajustes comuns
 

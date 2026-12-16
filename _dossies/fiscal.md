@@ -78,6 +78,15 @@ O motor da alta são os **juros**. Em 12 meses, o setor público gastou **R$ 1,2
 
 No primário, o quadro é de melhora lenta. O **Governo Central** teve superávit de **R$ 52,3 bilhões em outubro**, acima da mediana esperada (R$ 43,4 bi), puxado por receita com alta real de 5,6%. No acumulado de janeiro a outubro, o déficit primário é de **R$ 37,9 bilhões**, menor que os R$ 63,7 bilhões do mesmo período de 2025. A receita líquida cresce 6,4% acima da inflação no ano, e a despesa, 4,9%. O ajuste vem pela receita, não pelo gasto, e essa é a principal desconfiança do mercado.
 
+### Trabuco na Fazenda
+
+Em **26 de novembro**, Lula anunciou **Luiz Carlos Trabuco**, presidente do conselho do Bradesco, como ministro da Fazenda a partir de janeiro de 2027. Na mesma semana, o governo lançou o pacote fiscal conhecido como **Plano Moretti**, com economia estimada de até **R$ 56 bilhões em 2027**. O mercado comemorou: o Ibovespa subiu mais de 6% no dia, acima de 176 mil pontos, e o dólar caiu para baixo de R$ 5,80. Trabuco é defensor do tripé macroeconômico e tem trânsito no setor privado, mas parte do PT resiste a um nome vindo de banco.
+
+<div class="box box--accent" markdown="1">
+<div class="box__title">Leitura · mudança de liderança, não de fundamentos</div>
+Um ministro com credibilidade pode comprimir o prêmio de risco, mas não muda sozinho a aritmética da dívida. O precedente lembrado pelo mercado é **Joaquim Levy**, nomeado em 2015 com forte apoio do mercado e que deixou o cargo em cerca de 11,5 meses por falta de respaldo político. As variáveis a acompanhar são o capital político do governo, a autonomia da equipe econômica e a execução fiscal, com a PEC como primeiro teste.
+</div>
+
 ### A PEC do ajuste fiscal
 
 Depois da eleição, com o dólar e os juros longos pressionados, o governo enviou a **PEC 26/2026**, de autoria do senador Jaques Wagner (PT-BA) e relatada por Camilo Santana (PT-CE). O Senado aprovou o texto em **10 de dezembro**, por 68 a 7 no primeiro turno e 66 a 8 no segundo. Os pontos centrais:
@@ -132,7 +141,7 @@ Uma aprovação integral da PEC na Câmara, seguida de execução crível em 202
 <details><summary>Use a equação da dinâmica da dívida: se o juro real implícito cair de 5% para 4%, o que acontece com o primário necessário para estabilizar uma dívida de 84% do PIB, com crescimento de 1,7%?</summary><div>Cai de cerca de 2,7% para cerca de 1,9% do PIB: (0,04 − 0,017) ÷ 1,017 × 0,84 ≈ 0,019. Por isso juros menores ajudam tanto quanto cortar gastos.</div></details>
 <details><summary>Por que o mercado olha mais a DBGG do que a DLSP?</summary><div>Porque a DBGG é comparável internacionalmente e não depende da qualidade dos ativos descontados (reservas têm custo de carregamento, e créditos com bancos públicos podem não ser recuperados integralmente).</div></details>
 <details><summary>Qual a principal diferença entre a projeção do governo e a da IFI para o primário de 2027, e por que ela importa?</summary><div>O governo prevê superávit de R$ 18,6 bi com PIB de 2,5%; a IFI prevê déficit de R$ 86,1 bi com PIB de 1,8%. A diferença vem de premissas de crescimento e receita. Importa porque, se a IFI estiver certa, haverá contingenciamento ou descumprimento da meta, o que afeta a credibilidade.</div></details>
-<details><summary>Por que a aprovação da PEC no Senado derrubou os juros reais longos, mas não o dólar, no mesmo dia?</summary><div>Os juros reais longos carregam o prêmio de risco fiscal, que diminuiu. O dólar respondeu mais ao Fed, que subiu juros no mesmo dia e fortaleceu a moeda americana globalmente.</div></details>
+<details><summary>Por que a aprovação da PEC no Senado (10/12) derrubou os juros reais longos, mas o dólar subiu no mesmo dia?</summary><div>Os juros reais longos carregam o prêmio de risco fiscal, que diminuiu. O dólar respondeu mais ao Fed, que tinha subido os juros na véspera e sinalizado novas altas, fortalecendo a moeda americana globalmente.</div></details>
 </div>
 
 ## Fontes
@@ -146,4 +155,5 @@ Uma aprovação integral da PEC na Câmara, seguida de execução crível em 202
 <li>CNN Brasil. <a href="https://www.cnnbrasil.com.br/economia/macroeconomia/arcabouco-e-insustentavel-e-divida-chega-a-125-do-pib-em-2035-diz-ifi/">Arcabouço é insustentável e dívida chega a 125% do PIB em 2035, diz IFI</a>.</li>
 <li>IstoÉ Dinheiro. <a href="https://istoedinheiro.com.br/juros-futuros-hoje-taxas-di-04-12-2026">DIs sobem com risco fiscal</a> (04/12/2026).</li>
 <li>Planalto. <a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp200.htm">Lei Complementar 200/2023 (arcabouço fiscal)</a>.</li>
+<li>InfoMoney. <a href="https://www.infomoney.com.br/politica/governo-lula-anuncia-luiz-carlos-trabuco-para-ministerio-da-fazenda/">Governo Lula anuncia Luiz Carlos Trabuco para o Ministério da Fazenda</a> (26/11/2026).</li>
 </ol>

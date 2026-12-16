@@ -1,0 +1,22 @@
+---
+layout: default
+title: Notícias do dia
+---
+<div class="home">
+  <div class="home__eyebrow">Notícias do dia</div>
+  <h1 class="home__title" style="font-size:2.6rem">Duas notícias por dia, explicadas</h1>
+  <p class="home__lede">Todo dia útil, as duas notícias que mais importam para juros, câmbio, inflação, fiscal e mercados globais, com contexto, o que muda para o mercado e a leitura para um family office. Texto próprio, com links para as reportagens e fontes originais.</p>
+  {% assign ns = site.noticias | sort: "data" | reverse %}
+  {% assign dias = ns | group_by: "data" %}
+  {% for d in dias %}
+  <div class="section-head"><h2>{{ d.name | date: "%d/%m/%Y" }}</h2><span>{{ d.items.size }} notícias</span></div>
+  <ul class="list">
+    {% for n in d.items %}
+    <li>
+      <time>{{ n.escopo }} · {{ n.tema }}</time>
+      <div><a href="{{ n.url | relative_url }}">{{ n.title }}</a><p>{{ n.dek }}</p></div>
+    </li>
+    {% endfor %}
+  </ul>
+  {% endfor %}
+</div>

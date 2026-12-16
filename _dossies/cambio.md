@@ -64,7 +64,7 @@ O ano de 2026 teve duas metades. No primeiro semestre, o real foi uma das moedas
 
 - **Fed mais duro.** O juro americano voltou a subir sob a nova presidência do Fed, e o Treasury de 10 anos encostou em **5,07%** no início de dezembro. Menos diferencial de juros, menos carry.
 - **Eleição.** Depois do 1º turno (4/10), o dólar caiu 4,8% em um dia com a percepção de uma disputa favorável à oposição. A **reeleição de Lula** em 25/10, com 51,8% dos votos, inverteu tudo: dólar **+7,9%** no dia seguinte, Ibovespa −13,9% com *circuit breaker* na abertura. O dólar fechou outubro perto de **R$ 5,44**, na maior alta semanal desde 2008.
-- **Fiscal.** A dúvida sobre a disposição do governo de cortar gastos manteve o prêmio de risco alto em novembro e dezembro. A PTAX do fim de novembro foi **R$ 5,5501** e chegou a **R$ 5,7868** em 15/12.
+- **Fiscal e Fazenda.** O dólar passou de R$ 5,80 em novembro, com dúvidas sobre a disposição do governo de cortar gastos. O alívio veio em **26/11**, com o anúncio de **Luiz Carlos Trabuco** (presidente do conselho do Bradesco) para a Fazenda a partir de janeiro e o pacote fiscal de R$ 56 bi para 2027: o Ibovespa subiu mais de 6% no dia e o dólar voltou para baixo de R$ 5,80. A PTAX do fim de novembro foi **R$ 5,5501**. Em dezembro, com o Fed mais duro, o dólar voltou a subir e chegou a **R$ 5,7868** em 15/12.
 
 | Data | PTAX venda | Variação |
 |---|---|---|
@@ -75,7 +75,7 @@ O ano de 2026 teve duas metades. No primeiro semestre, o real foi uma das moedas
 | 15/12/2026 | R$ 5,7868 | +0,32% |
 | 16/12/2026 | R$ 5,7691 | −0,31% |
 
-Repare no paradoxo de 10/12: o Senado aprovou a PEC do ajuste fiscal e os juros reais longos caíram, mas o dólar **subiu**. No mesmo dia, o Fed elevou os juros (a “Super Quarta”), e o efeito global dominou.
+Repare no paradoxo de 10/12: o Senado aprovou a PEC do ajuste fiscal e os juros reais longos caíram, mas o dólar **subiu 0,86%**. Na véspera (9/12), o Fed tinha elevado os juros para 4,00%–4,25% e sinalizado mais duas altas em 2027, e o efeito global dominou o alívio doméstico.
 
 ## O que o mercado precifica
 
@@ -110,7 +110,7 @@ Com a Selic em 13,75% e o mercado esperando só 75 pontos de corte em 2027, o re
 <div class="quiz" markdown="0">
 <details><summary>A Selic está em 13,75%. Por que o real não se valorizou no segundo semestre, se o carry continua alto?</summary><div>Porque o carry é só uma das forças. O juro americano subiu (reduzindo o diferencial e fortalecendo o dólar globalmente) e o prêmio de risco doméstico disparou com a eleição e a dúvida fiscal. Quando a volatilidade sobe, o carry deixa de compensar.</div></details>
 <details><summary>Qual a diferença entre o dólar spot e a PTAX, e por que a PTAX do fim do mês costuma ser disputada?</summary><div>O spot é o preço negociado a cada momento; a PTAX é a média oficial de quatro janelas do BC. Como contratos e o vencimento do dólar futuro liquidam pela PTAX do último dia útil, comprados e vendidos tentam influenciá-la.</div></details>
-<details><summary>Em 10/12, a PEC do ajuste fiscal foi aprovada e o dólar subiu. Como explicar?</summary><div>No mesmo dia o Fed subiu os juros. O efeito global (dólar forte contra todas as moedas) superou o alívio doméstico. Lição: sempre separe o componente global do componente Brasil.</div></details>
+<details><summary>Em 10/12, a PEC do ajuste fiscal foi aprovada e o dólar subiu. Como explicar?</summary><div>Na véspera o Fed subiu os juros e sinalizou mais altas, o que fortaleceu o dólar contra quase todas as moedas. O efeito global superou o alívio doméstico. Lição: sempre separe o componente global do componente Brasil.</div></details>
 <details><summary>Se o dólar sobe 10% e se mantém, qual efeito aproximado você esperaria no IPCA em 12 meses?</summary><div>Com repasse de 5% a 15%, algo entre 0,5 e 1,5 ponto. O efeito é maior se a alta for vista como persistente e se a economia estiver aquecida.</div></details>
 <details><summary>O Focus projeta R$ 5,60 para o fim de 2026 e o Copom usa R$ 5,70. O que isso diz sobre o cenário de inflação do BC?</summary><div>O BC usa uma hipótese de câmbio mais depreciada que a mediana do mercado, o que produz uma projeção de inflação mais conservadora. Isso reforça a postura de manter os juros altos por mais tempo.</div></details>
 </div>
@@ -126,4 +126,5 @@ Com a Selic em 13,75% e o mercado esperando só 75 pontos de corte em 2027, o re
 <li>Banco Central do Brasil. <a href="https://www.bcb.gov.br/content/copom/atascopom/Copom283-not20261209283.pdf">Ata da 283ª reunião do Copom</a>.</li>
 <li>InfoMoney. <a href="https://www.infomoney.com.br/mercados/boletim-focus-projecoes-14122026/">Boletim Focus de 14/12/2026</a>.</li>
 <li>Investidor10. <a href="https://investidor10.com.br/noticias/tesouro-direto-fica-vesgo-e-nao-apenas-por-selic-mantida-a-13-75-em-2026-124404/">Super Quarta e Tesouro Direto (10/12/2026)</a>.</li>
+<li>InfoMoney. <a href="https://www.infomoney.com.br/politica/governo-lula-anuncia-luiz-carlos-trabuco-para-ministerio-da-fazenda/">Governo Lula anuncia Luiz Carlos Trabuco para o Ministério da Fazenda</a> (26/11/2026).</li>
 </ol>

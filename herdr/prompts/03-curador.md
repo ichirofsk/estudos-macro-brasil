@@ -13,7 +13,8 @@ Leia antes `herdr/prompts/00-regras-comuns.md`.
    Se divergir, registre em `## Conflitos` e diga qual valor vale e por quê. Se puder, abra a fonte
    primária você mesmo para desempatar.
 3. **Dar nota de relevância de 1 a 5** para cada item, pensando em quem está aprendendo e
-   trabalha numa gestora: 5 = muda o cenário (decisão do Copom, IPCA fora do esperado, votação
+   trabalha num **family office** (relevante = muda a alocação, o risco Brasil ou o preço de entrada
+   da internacionalização): 5 = muda o cenário (decisão do Copom, IPCA fora do esperado, votação
    fiscal decisiva); 1 = ruído.
 4. **Dizer o que mudou** em relação ao que já está publicado nos dossiês (números desatualizados,
    fatos novos, interpretações que ficaram velhas).
@@ -26,6 +27,8 @@ Leia antes `herdr/prompts/00-regras-comuns.md`.
 ## Conflitos e correções
 ## Atualizações necessárias nos dossiês
   - arquivo · seção · o que trocar (de → para)
+## Lente de family office (3 a 5 bullets: o que muda na alocação)
+## Fundamento ou prêmio? (para cada fato nota 5, diga se muda fundamento ou só percepção)
 ## Descartados (nota ≤ 2), uma linha cada
 ```
 Depois grave `pipeline/AAAA-MM-DD/03-curadoria.md.ok`.

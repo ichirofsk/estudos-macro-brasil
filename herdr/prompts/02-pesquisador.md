@@ -19,9 +19,12 @@ independentemente das notícias. Você é a âncora de verdade do fluxo.
 | Fiscal | Primário do Governo Central (mês e acumulado) | Tesouro, RTN |
 | Fiscal | DBGG e DLSP (% PIB), juros nominais 12m, resultado nominal | BCB, estatísticas fiscais (SGS 13762) |
 | Fiscal | Projeções e alertas da IFI; tramitação da PEC/LOA | senado.leg.br/ifi; Agência Senado/Câmara |
+| Mercado | Ibovespa (nível, semana, ano), fluxo estrangeiro | B3 |
+| Internacional | Fed funds e dot plot, PCE/CPI, Treasury 2 e 10 anos | federalreserve.gov, BEA, BLS, Treasury |
+| Internacional | DXY, Brent, S&P 500/Nasdaq, decisões de BCE/BoE/BoJ | bancos centrais; fontes de mercado |
 
 Inclua também 2 a 4 **relatórios de bancos e gestoras** recentes (Itaú, Bradesco, BTG, XP,
-Santander, gestoras com cartas públicas), resumindo a visão de cada um em 2 linhas com link.
+Santander, gestoras e family offices com cartas públicas), resumindo a visão de cada um em 2 linhas com link.
 
 ## Saída: `pipeline/AAAA-MM-DD/02-fontes.md`
 1. Uma tabela por tema com: indicador | valor | data de referência | fonte (link) | variação vs.

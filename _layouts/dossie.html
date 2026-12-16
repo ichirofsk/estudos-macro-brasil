@@ -18,6 +18,12 @@ body_class: article
       </span>
     </div>
   </header>
+  {% if page.collection == "panorama" %}
+  <nav class="scope no-print" aria-label="Escopo">
+    {% assign pans = site.panorama | sort: "ordem" %}
+    {% for pn in pans %}<a href="{{ pn.url | relative_url }}" class="{% if pn.url == page.url %}is-on{% endif %}">{{ pn.escopo }}</a>{% endfor %}
+  </nav>
+  {% endif %}
   {% include figures.html items=page.figuras %}
   <div class="doc__body">
     <aside class="toc no-print" aria-label="Sumário"><div class="toc__title">Neste dossiê</div><ol class="toc__list"></ol></aside>

@@ -101,8 +101,9 @@ O juro real dos títulos atrelados à inflação confirma o diagnóstico. Em 10/
 
 - **Pós-eleição (fim de outubro):** a curva longa abriu forte com a reação negativa à reeleição; o prefixado 2032 chegou a 15,60% em 19/11.
 - **3 e 4/12:** notícias de que o governo teria desistido de limitar o crescimento dos gastos com saúde e educação levaram o DI jan/28 de 13,68% para 13,89% na abertura de 4/12. O Planalto negou o recuo.
+- **26/11:** o anúncio de Luiz Carlos Trabuco para a Fazenda (a partir de janeiro) e o Plano Moretti (até R$ 56 bi de economia em 2027) aliviaram a curva e o dólar.
 - **10/12:** o Senado aprovou a **PEC do ajuste fiscal** (68 a 7 e 66 a 8). Os juros reais longos caíram; o texto vai à Câmara.
-- **Exterior:** o Treasury de 10 anos perto de **5,07%** e um Fed que voltou a subir juros pressionam toda a curva emergente.
+- **Exterior:** o Treasury de 10 anos perto de **5%** e um Fed que voltou a subir juros (4,00%–4,25% em 9/12, com mais duas altas sinalizadas para 2027) pressionam toda a curva emergente.
 
 ## Riscos e o que observar
 
@@ -146,4 +147,5 @@ O juro real dos títulos atrelados à inflação confirma o diagnóstico. Em 10/
 <li>Investidor10. <a href="https://investidor10.com.br/noticias/tesouro-direto-fica-vesgo-e-nao-apenas-por-selic-mantida-a-13-75-em-2026-124404/">Taxas do Tesouro Direto em 10/12/2026</a>.</li>
 <li>Nubank. <a href="https://blog.nubank.com.br/taxa-selic-2026/">Taxa Selic 2026: decisões ao longo do ano</a>.</li>
 <li>Agência Senado. <a href="https://www12.senado.leg.br/noticias/materias/2026/12/10/senado-aprova-pec-do-ajuste-fiscal-texto-vai-a-camara">Senado aprova PEC do ajuste fiscal</a> (10/12/2026).</li>
+<li>InfoMoney. <a href="https://www.infomoney.com.br/politica/governo-lula-anuncia-luiz-carlos-trabuco-para-ministerio-da-fazenda/">Governo Lula anuncia Luiz Carlos Trabuco para o Ministério da Fazenda</a> (26/11/2026).</li>
 </ol>

@@ -11,6 +11,8 @@
 .PARAMETER Modo
   briefing (padrão): gera o briefing semanal em _briefings\.
   dossie: atualiza os dossiês dos temas escolhidos em _dossies\.
+  panorama: atualiza as páginas de panorama (Brasil e Internacional) em _panorama\.
+  noticias: só batedor (Grok) + redator de notícias (Claude): 2 matérias do dia em _noticias\.
 
 .PARAMETER Temas
   juros, cambio, inflacao, fiscal (padrão: todos).
@@ -25,7 +27,7 @@
 #>
 [CmdletBinding()]
 param(
-  [ValidateSet('briefing', 'dossie')] [string] $Modo = 'briefing',
+  [ValidateSet('briefing', 'dossie', 'panorama', 'noticias')] [string] $Modo = 'briefing',
   [ValidateSet('juros', 'cambio', 'inflacao', 'fiscal')] [string[]] $Temas = @('juros', 'cambio', 'inflacao', 'fiscal'),
   [switch] $Publicar,
   [int] $TimeoutMinutos = 45
@@ -109,49 +111,68 @@ function New-Pane($de, $direcao, $nome) {
   $splitArgs = @('pane', 'split', $de, '--direction', $direcao, '--cwd', $Repo, '--no-focus') + (Get-EnvArgs $Agentes.$nome)
   return ((Invoke-Herdr @splitArgs) | ConvertFrom-Json).result.pane.pane_id
 }
-$pPesquisador = New-Pane $pBatedor 'right' 'pesquisador'
-$pCurador     = New-Pane $pBatedor 'down'  'curador'
-$pRedator     = New-Pane $pPesquisador 'down' 'redator'
-$pDesigner    = New-Pane $pRedator 'right' 'designer'
+if ($Modo -eq 'noticias') {
+  $pNoticias = New-Pane $pBatedor 'right' 'noticias'
+  $Paineis = [ordered]@{ batedor = $pBatedor; noticias = $pNoticias }
+  $Paineis.GetEnumerator() | ForEach-Object { Write-Etapa ("  {0,-12} {1}" -f $_.Key, $_.Value) }
+  foreach ($n in $Paineis.Keys) { Start-Agente $n $Paineis[$n] }
+  Start-Sleep -Seconds 5
+  Write-Etapa 'Etapa 1: batedor (Grok), últimas 24h'
+  Send-Prompt 'batedor' $pBatedor
+  Wait-Agente 'batedor' $pBatedor
+  Write-Etapa 'Etapa 2: redator de notícias (Claude), 2 matérias'
+  Send-Prompt 'noticias' $pNoticias
+  Wait-Agente 'noticias' $pNoticias
+} else {
+  $pPesquisador = New-Pane $pBatedor 'right' 'pesquisador'
+  $pCurador     = New-Pane $pBatedor 'down'  'curador'
+  $pRedator     = New-Pane $pPesquisador 'down' 'redator'
+  $pDesigner    = New-Pane $pRedator 'right' 'designer'
 
-$Paineis = [ordered]@{
-  batedor = $pBatedor; pesquisador = $pPesquisador; curador = $pCurador; redator = $pRedator; designer = $pDesigner
+  $Paineis = [ordered]@{
+    batedor = $pBatedor; pesquisador = $pPesquisador; curador = $pCurador; redator = $pRedator; designer = $pDesigner
+  }
+  $Paineis.GetEnumerator() | ForEach-Object { Write-Etapa ("  {0,-12} {1}" -f $_.Key, $_.Value) }
+
+  foreach ($n in $Paineis.Keys) { Start-Agente $n $Paineis[$n] }
+  Start-Sleep -Seconds 5
+
+  # ---------------------------------------------------------------- etapas 1 e 2 (paralelo)
+  Write-Etapa 'Etapa 1+2: batedor (Grok) e pesquisador (Gemini) em paralelo'
+  Send-Prompt 'batedor' $pBatedor
+  Send-Prompt 'pesquisador' $pPesquisador
+  Wait-Agente 'batedor' $pBatedor
+  Wait-Agente 'pesquisador' $pPesquisador
+
+  # ---------------------------------------------------------------- etapa 3
+  Write-Etapa 'Etapa 3: curador (Claude i12)'
+  Send-Prompt 'curador' $pCurador
+  Wait-Agente 'curador' $pCurador
+
+  # ---------------------------------------------------------------- etapa 4
+  Write-Etapa 'Etapa 4: professor e redator (Claude)'
+  Send-Prompt 'redator' $pRedator
+  Wait-Agente 'redator' $pRedator
+
+  # ---------------------------------------------------------------- etapa 5
+  Write-Etapa 'Etapa 5: designer (Claude)'
+  Send-Prompt 'designer' $pDesigner
+  Wait-Agente 'designer' $pDesigner
 }
-$Paineis.GetEnumerator() | ForEach-Object { Write-Etapa ("  {0,-12} {1}" -f $_.Key, $_.Value) }
-
-foreach ($n in $Paineis.Keys) { Start-Agente $n $Paineis[$n] }
-Start-Sleep -Seconds 5
-
-# ---------------------------------------------------------------- etapas 1 e 2 (paralelo)
-Write-Etapa 'Etapa 1+2: batedor (Grok) e pesquisador (Gemini) em paralelo'
-Send-Prompt 'batedor' $pBatedor
-Send-Prompt 'pesquisador' $pPesquisador
-Wait-Agente 'batedor' $pBatedor
-Wait-Agente 'pesquisador' $pPesquisador
-
-# ---------------------------------------------------------------- etapa 3
-Write-Etapa 'Etapa 3: curador (Claude i12)'
-Send-Prompt 'curador' $pCurador
-Wait-Agente 'curador' $pCurador
-
-# ---------------------------------------------------------------- etapa 4
-Write-Etapa 'Etapa 4: professor e redator (Claude)'
-Send-Prompt 'redator' $pRedator
-Wait-Agente 'redator' $pRedator
-
-# ---------------------------------------------------------------- etapa 5
-Write-Etapa 'Etapa 5: designer (Claude)'
-Send-Prompt 'designer' $pDesigner
-Wait-Agente 'designer' $pDesigner
 
 # ---------------------------------------------------------------- revisão e publicação
 Push-Location $Repo
 try {
-  git add -A _dossies _briefings _data assets pipeline index.html | Out-Null
+  git add -A _dossies _briefings _panorama _noticias _data assets pipeline index.html | Out-Null
   Write-Etapa 'Mudanças desta rodada:'
   git --no-pager diff --cached --stat
   if ($Publicar) {
-    $msg = if ($Modo -eq 'briefing') { "Briefing semanal $Hoje" } else { "Atualiza dossiês ($($Temas -join ', ')) $Hoje" }
+    $msg = switch ($Modo) {
+      'briefing' { "Briefing semanal $Hoje" }
+      'noticias' { "Notícias do dia $Hoje" }
+      'panorama' { "Atualiza panorama $Hoje" }
+      default    { "Atualiza dossiês ($($Temas -join ', ')) $Hoje" }
+    }
     git commit -m $msg | Out-Null
     git push
     Write-Etapa 'Publicado. O GitHub Pages atualiza em 1 a 2 minutos.'

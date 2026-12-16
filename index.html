@@ -7,7 +7,7 @@ body_class: home-page
     <div>
       <div class="home__eyebrow">Caderno de estudos · macro Brasil</div>
       <h1 class="home__title">Juros, câmbio, inflação e <em>a conta fiscal</em>, explicados a partir dos dados de hoje.</h1>
-      <p class="home__lede">Quatro dossiês de base e um briefing toda segunda de manhã. Cada página junta o conceito, o retrato atual do Brasil, o que o mercado precifica, um glossário e perguntas de autoavaliação, com fontes primárias linkadas. Qualquer página, ou qualquer seção dela, sai em PDF.</p>
+      <p class="home__lede">Panorama do mercado brasileiro e internacional, duas notícias explicadas por dia, quatro dossiês de base e um briefing toda segunda de manhã, sempre com a lente de um family office. Cada página junta o conceito, o retrato atual do Brasil, o que o mercado precifica, um glossário e perguntas de autoavaliação, com fontes primárias linkadas. Qualquer página, ou qualquer seção dela, sai em PDF.</p>
     </div>
     <aside class="dashboard" aria-label="Painel">
       <div class="dashboard__title"><span>Painel</span><span>{{ site.data.painel.atualizado }}</span></div>
@@ -20,6 +20,29 @@ body_class: home-page
       {% endfor %}
     </aside>
   </section>
+
+  <div class="section-head"><h2>Panorama de mercado</h2><span>Linha do tempo, riscos, oportunidades e cenários</span></div>
+  <div class="cards" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+    {% assign pans = site.panorama | sort: "ordem" %}
+    {% for pn in pans %}
+    <a class="card" href="{{ pn.url | relative_url }}">
+      <span class="card__num">{{ pn.escopo | upcase }}</span>
+      <span class="card__title">{{ pn.title }}</span>
+      <span class="card__dek">{{ pn.dek }}</span>
+    </a>
+    {% endfor %}
+  </div>
+
+  <div class="section-head"><h2>Notícias do dia</h2><span><a href="{{ '/noticias/' | relative_url }}">Todas as notícias</a></span></div>
+  <ul class="list">
+    {% assign ns = site.noticias | sort: "data" | reverse %}
+    {% for n in ns limit: 4 %}
+    <li>
+      <time>{{ n.data | date: "%d/%m/%Y" }} · {{ n.escopo }}</time>
+      <div><a href="{{ n.url | relative_url }}">{{ n.title }}</a><p>{{ n.dek }}</p></div>
+    </li>
+    {% endfor %}
+  </ul>
 
   <div class="section-head"><h2>Dossiês de base</h2><span>Leitura de 15 a 20 minutos cada</span></div>
   <div class="cards">

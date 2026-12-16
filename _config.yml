@@ -18,11 +18,21 @@ collections:
   briefings:
     output: true
     permalink: /briefings/:name/
+  panorama:
+    output: true
+    permalink: /panorama/:name/
+  noticias:
+    output: true
+    permalink: /noticias/:name/
 defaults:
   - scope: { path: "", type: dossies }
     values: { layout: dossie, kind: "Dossiê" }
   - scope: { path: "", type: briefings }
     values: { layout: dossie, kind: "Briefing semanal" }
+  - scope: { path: "", type: panorama }
+    values: { layout: dossie, kind: "Panorama de mercado" }
+  - scope: { path: "", type: noticias }
+    values: { layout: dossie, kind: "Notícia do dia" }
 exclude:
   - herdr/
   - pipeline/

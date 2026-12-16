@@ -29,6 +29,25 @@ Semana de digestão. A ata do Copom confirmou o tom da decisão: juros parados p
 4. **Câmbio:** PTAX a **R$ 5,7868** em 15/12, maior nível desde o pós-eleição; **R$ 5,7691** em 16/12. O dólar subiu mesmo com a PEC, por causa do Fed. [Dossiê de câmbio]({{ '/dossies/cambio/' | relative_url }})
 5. **Exterior:** Treasury de 10 anos perto de 5%, Fed subindo juros e expectativa de altas também no BCE, no Banco da Inglaterra e no Banco do Japão nesta semana.
 
+## Mercado na semana
+
+| Ativo | Nível | Leitura |
+|---|---|---|
+| Ibovespa | 162,5 mil (15/12) | Menor nível desde janeiro; ano perto de zero |
+| Dólar (PTAX) | R$ 5,77 (16/12) | Pressionado pelo Fed e pelo DXY acima de 106 |
+| DI jan/31 | 13,90% (15/12) | Prêmio longo ainda alto |
+| Tesouro IPCA+ 2032 | IPCA + 7,53% (10/12) | Juro real historicamente alto |
+| S&P 500 | +0,7% no ano (15/12) | −6,1% em dezembro com o desmonte do trade de IA |
+| Treasury 10 anos | 4,96% | Fed subiu para 4,00%–4,25% em 9/12 |
+| Brent | perto de US$ 80–95 | Prêmio de guerra volátil (Irã/Ormuz) |
+
+## Lente de family office
+
+- **Brasil: rali de prêmio, não de fundamentos.** A troca na Fazenda e a PEC melhoraram a percepção, mas a dívida segue subindo e os juros custam 9% do PIB. Ralis domésticos são janelas para **realizar ganhos e reduzir concentração local**, não para mudar a visão estrutural.
+- **Carry segue pagando a espera.** CDI a 13,75% com juro real perto de 8% sustenta a parcela de liquidez. A ata reforça que alongar prazo depende de sinais fiscais concretos.
+- **Internacionalização com disciplina de preço.** A queda das bolsas globais e o juro de 5% nos Treasuries abrem uma porta de entrada pela renda fixa de qualidade em dólar; ações globais em etapas, fora da concentração em IA.
+- **Risco a monitorar:** um “efeito Levy” (ministro sem respaldo político) é o principal risco para quem se posicionou para a virada fiscal. Veja o [panorama Brasil]({{ '/panorama/brasil/' | relative_url }}).
+
 ## Agenda da semana
 
 | Dia | Brasil | Exterior |

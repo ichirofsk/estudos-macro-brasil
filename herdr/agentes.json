@@ -10,7 +10,10 @@
   },
   "pesquisador": {
     "kind": "gemini",
-    "args": ["--approval-mode", "auto_edit"],
+    "args": [
+      "--approval-mode",
+      "auto_edit"
+    ],
     "comando": "gemini --approval-mode auto_edit",
     "env": {},
     "prompt": "herdr/prompts/02-pesquisador.md",
@@ -18,15 +21,23 @@
   },
   "curador": {
     "kind": "claude",
-    "args": ["--permission-mode", "acceptEdits"],
+    "args": [
+      "--permission-mode",
+      "acceptEdits"
+    ],
     "comando": "claude --permission-mode acceptEdits",
-    "env": { "CLAUDE_CONFIG_DIR": "%USERPROFILE%\\.claude-i12" },
+    "env": {
+      "CLAUDE_CONFIG_DIR": "%USERPROFILE%\\.claude-i12"
+    },
     "prompt": "herdr/prompts/03-curador.md",
     "saida": "03-curadoria.md"
   },
   "redator": {
     "kind": "claude",
-    "args": ["--permission-mode", "acceptEdits"],
+    "args": [
+      "--permission-mode",
+      "acceptEdits"
+    ],
     "comando": "claude --permission-mode acceptEdits",
     "env": {},
     "prompt": "herdr/prompts/04-redator.md",
@@ -34,10 +45,24 @@
   },
   "designer": {
     "kind": "claude",
-    "args": ["--permission-mode", "acceptEdits"],
+    "args": [
+      "--permission-mode",
+      "acceptEdits"
+    ],
     "comando": "claude --permission-mode acceptEdits",
     "env": {},
     "prompt": "herdr/prompts/05-designer.md",
     "saida": "05-design.md"
+  },
+  "noticias": {
+    "kind": "claude",
+    "args": [
+      "--permission-mode",
+      "acceptEdits"
+    ],
+    "comando": "claude --permission-mode acceptEdits",
+    "env": {},
+    "prompt": "herdr/prompts/06-noticias.md",
+    "saida": "06-noticias.md"
   }
 }

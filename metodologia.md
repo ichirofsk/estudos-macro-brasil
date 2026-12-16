@@ -18,6 +18,7 @@ O conteúdo é gerado por um fluxo de cinco agentes orquestrado pelo [herdr](htt
 | 3. Curador | Claude (conta i12) | Deduplica, confere números entre fontes, dá nota de relevância de 1 a 5 e marca conflitos |
 | 4. Professor e redator | Claude | Escreve ou atualiza dossiês e o briefing: conceito, Brasil hoje, mercado, glossário, 5 perguntas |
 | 5. Designer | Claude | Atualiza séries dos gráficos, painel da home e confere layout e impressão |
+| Notícias do dia | Claude (rotina diária) | Duas matérias próprias por dia útil, com links para as fontes |
 
 As etapas 1 e 2 rodam em paralelo; 3, 4 e 5 em sequência. Tudo fica registrado em `pipeline/AAAA-MM-DD/`, então dá para auditar de onde veio cada número.
 
@@ -26,6 +27,8 @@ As etapas 1 e 2 rodam em paralelo; 3, 4 e 5 em sequência. Tudo fica registrado 
 - Todo número tem data e fonte linkada. Fonte primária (BCB, IBGE, Tesouro, IFI, B3) sempre que existir; imprensa só para contexto ou quando a primária não estiver disponível.
 - Quando duas fontes divergem, o curador registra o conflito e o redator usa a primária.
 - Opinião fica separada de fato, em caixas de “leitura”.
+- Toda análise passa pela lente de family office: o que muda na alocação, se o fato altera fundamentos ou só o prêmio de risco, e o efeito na internacionalização do patrimônio.
+- Texto próprio: reportagens são resumidas e linkadas, nunca copiadas.
 - Material de estudo pessoal: não é recomendação de investimento.
 
 ## Exportar em PDF
