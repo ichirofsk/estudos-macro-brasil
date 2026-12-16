@@ -49,6 +49,35 @@ New-Item -ItemType Directory -Force -Path $Pasta | Out-Null
 $Agentes = Get-Content (Join-Path $Repo 'herdr\agentes.json') -Raw -Encoding UTF8 | ConvertFrom-Json
 $TimeoutMs = $TimeoutMinutos * 60 * 1000
 
+# ---------------------------------------------------------------- pré-checagem dos CLIs
+# O herdr só abre o programa no painel; se o CLI não estiver instalado, o painel fica parado.
+$Instalar = @{
+  grok   = 'veja como você instalou o Grok CLI no fluxo do efix'
+  gemini = 'npm install -g @google/gemini-cli   (depois rode "gemini" uma vez para fazer login)'
+  claude = 'npm install -g @anthropic-ai/claude-code   (depois rode "claude" uma vez para fazer login)'
+}
+$usados = if ($Modo -eq 'noticias') { @('batedor', 'noticias') } else { @('batedor', 'pesquisador', 'curador', 'redator', 'designer') }
+$faltando = @()
+foreach ($n in $usados) {
+  $kind = $Agentes.$n.kind
+  if (-not (Get-Command $kind -ErrorAction SilentlyContinue)) {
+    if ($n -eq 'pesquisador' -and (Get-Command claude -ErrorAction SilentlyContinue)) {
+      Write-Warning "Gemini CLI não encontrado. O pesquisador vai rodar no Claude nesta rodada. Para usar o Gemini: $($Instalar.gemini)"
+      $Agentes.pesquisador.kind = 'claude'
+      $Agentes.pesquisador.args = @('--permission-mode', 'acceptEdits')
+      $Agentes.pesquisador.comando = 'claude --permission-mode acceptEdits'
+    } else {
+      $faltando += $kind
+    }
+  }
+}
+$faltando = @($faltando | Select-Object -Unique)
+if ($faltando.Count -gt 0) {
+  $msg = "CLI(s) não encontrado(s) no PATH: $($faltando -join ', ').`n" + (($faltando | ForEach-Object { "  $_ -> $($Instalar[$_])" }) -join "`n") +
+         "`nInstale, feche e abra o terminal (ou o herdr) e rode de novo."
+  throw $msg
+}
+
 function Write-Etapa($msg) { Write-Host ("[{0}] {1}" -f (Get-Date -Format 'HH:mm:ss'), $msg) -ForegroundColor Cyan }
 
 function Invoke-Herdr {
