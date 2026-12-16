@@ -5,11 +5,11 @@
       <span class="brand__name">Caderno Macro <em>Brasil</em></span>
     </a>
     <nav class="nav" aria-label="Principal">
-      <a href="{{ '/panorama/brasil/' | relative_url }}"><strong>Panorama</strong></a>
-      <a href="{{ '/noticias/' | relative_url }}">Notícias</a>
-      <a href="{{ '/briefings/' | relative_url }}">Briefings</a>
-      {%- assign em_dossie = page.url | slice: 0, 9 -%}
-      <details class="nav-group{% if em_dossie == '/dossies/' or page.url == '/family-office/' %} is-current{% endif %}">
+      <a href="{{ '/' | relative_url }}"{% if page.url == '/' or page.url == '/index.html' %} aria-current="page"{% endif %}>Início</a>
+      <a href="{{ '/panorama/brasil/' | relative_url }}"{% if page.url contains '/panorama/' %} aria-current="page"{% endif %}>Panorama</a>
+      <a href="{{ '/noticias/' | relative_url }}"{% if page.url contains '/noticias/' %} aria-current="page"{% endif %}>Notícias</a>
+      <a href="{{ '/briefings/' | relative_url }}"{% if page.url contains '/briefings/' %} aria-current="page"{% endif %}>Briefings</a>
+      <details class="nav-group{% if page.url contains '/dossies/' or page.url == '/family-office/' %} is-current{% endif %}">
         <summary aria-haspopup="true">Dossiês<span class="nav-group__chev" aria-hidden="true"></span></summary>
         <div class="nav-group__menu" role="menu">
           <p class="nav-group__eyebrow">Telas de estudo</p>
@@ -28,7 +28,7 @@
           </a>
         </div>
       </details>
-      <a href="{{ '/metodologia/' | relative_url }}">Método</a>
+      <a href="{{ '/metodologia/' | relative_url }}"{% if page.url == '/metodologia/' %} aria-current="page"{% endif %}>Método</a>
       <button class="theme-toggle" type="button" aria-label="Alternar tema claro/escuro" title="Tema">◐</button>
     </nav>
   </div>

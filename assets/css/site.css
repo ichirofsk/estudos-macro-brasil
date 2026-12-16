@@ -57,6 +57,8 @@ a:hover { color: var(--accent); }
 .nav { display: flex; gap: 1.1rem; align-items: center; font-family: var(--sans); font-size: .82rem; letter-spacing: .02em; flex-wrap: wrap; }
 .nav a { text-decoration: none; color: var(--ink-2); }
 .nav a:hover { color: var(--accent); }
+/* item da página atual */
+.nav > a[aria-current="page"], .nav-group.is-current > summary { color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--accent); padding-bottom: .15rem; }
 /* menu "Dossiês": item do menu com chevron e painel flutuante */
 .nav-group { position: relative; }
 .nav-group > summary { list-style: none; cursor: pointer; color: var(--ink-2); user-select: none;
@@ -65,7 +67,7 @@ a:hover { color: var(--accent); }
 .nav-group__chev { width: .38rem; height: .38rem; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
   transform: translateY(-2px) rotate(45deg); transition: transform .18s ease; opacity: .7; }
 .nav-group[open] .nav-group__chev { transform: translateY(1px) rotate(-135deg); }
-.nav-group > summary:hover, .nav-group[open] > summary, .nav-group.is-current > summary { color: var(--accent); }
+.nav-group > summary:hover, .nav-group[open] > summary { color: var(--accent); }
 .nav-group > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .nav-group__menu { position: absolute; top: calc(100% + .9rem); right: 0; z-index: 30; width: 17.5rem; max-width: calc(100vw - 2rem);
   padding: .55rem; background: var(--paper); border: 1px solid var(--rule); border-top: 2px solid var(--accent);
