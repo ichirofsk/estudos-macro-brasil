@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
   Orquestra o fluxo multiagente do Caderno Macro Brasil dentro do herdr.
 
@@ -34,6 +34,9 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+# UTF-8 para acentos nos prompts enviados ao herdr (Windows PowerShell 5.1 usa outra codificação por padrão)
+$OutputEncoding = [System.Text.UTF8Encoding]::new($false)
+[Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
 $Repo = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 $Hoje = Get-Date -Format 'yyyy-MM-dd'
 $Pasta = Join-Path $Repo "pipeline\$Hoje"

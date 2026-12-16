@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
   Agenda o briefing semanal no Agendador de Tarefas do Windows (segunda-feira, 06:30).
 
