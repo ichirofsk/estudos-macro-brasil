@@ -173,8 +173,11 @@ function Resolve-DialogoInicial($papel, $pane) {
   $tela = ($tela -replace '[│╭╮╰╯─]', ' ') -replace '\s+', ' '
   Write-Verbose ("tela de $papel ($pane): " + $tela.Substring(0, [Math]::Min(400, $tela.Length)))
   if ($tela -match 'Yes, I trust this folder') {
-    Write-Etapa "  $papel`: confiando na pasta do projeto (diálogo do Claude)"
-    Invoke-Herdr pane send-keys $pane down | Out-Null; Start-Sleep -Milliseconds 400
+    Write-Etapa "  $papel`: confiando na pasta do projeto (diálogo do Claude/Antigravity)"
+    # Claude mostra "No, exit" primeiro; Antigravity já vem com o cursor em "Yes"
+    if ($tela -notmatch '[>❯]\s*Yes, I trust this folder') {
+      Invoke-Herdr pane send-keys $pane down | Out-Null; Start-Sleep -Milliseconds 400
+    }
     Invoke-Herdr pane send-keys $pane enter | Out-Null
     return $true
   }

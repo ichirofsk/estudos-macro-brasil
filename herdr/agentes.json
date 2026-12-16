@@ -11,12 +11,10 @@
     "saida": "01-noticias.md"
   },
   "pesquisador": {
-    "kind": "gemini",
+    "kind": "agy",
     "args": [
-      "--approval-mode",
-      "auto_edit",
-      "--allowed-tools",
-      "web_fetch,google_search"
+      "--mode",
+      "accept-edits"
     ],
     "env": {},
     "prompt": "herdr/prompts/02-pesquisador.md",

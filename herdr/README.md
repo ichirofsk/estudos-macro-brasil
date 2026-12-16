@@ -10,7 +10,7 @@ herdr/
 ├── prompts/
 │   ├── 00-regras-comuns.md  regras de dados e segurança para todos
 │   ├── 01-batedor.md        Grok: notícias e X das últimas 72h
-│   ├── 02-pesquisador.md    Gemini: fontes primárias (BCB, IBGE, Tesouro, IFI, B3)
+│   ├── 02-pesquisador.md    Gemini (Antigravity CLI): fontes primárias (BCB, IBGE, Tesouro, IFI, B3)
 │   ├── 03-curador.md        Claude i12: deduplica, confere números, nota de relevância
 │   ├── 04-redator.md        Claude: escreve dossiês e o briefing
 │   ├── 05-designer.md       Claude: gráficos, painel e conferência visual
@@ -25,7 +25,7 @@ herdr/
 ```
  ┌───────────────┐   ┌──────────────────┐
  │ 1. Batedor    │   │ 2. Pesquisador   │   (em paralelo)
- │    Grok       │   │    Gemini        │
+ │    Grok       │   │ Gemini/Antigrav. │
  └──────┬────────┘   └────────┬─────────┘
         └──────────┬──────────┘
             ┌──────▼───────┐
@@ -142,4 +142,6 @@ preferir rodar só pelo herdr, peça para desativar a rotina.
   `herdr pane read <painel> --source visible`.
 - **Tempo limite** por etapa: `-TimeoutMinutos 60`.
 
-> Testado no herdr 0.9.5 (Windows) com Grok Build 1.0, Gemini CLI 0.74 e Claude Code 2.1.
+> Testado no herdr 0.9.5 (Windows) com Grok Build 1.0, Antigravity CLI 1.5 e Claude Code 2.1.
+> Para usar o Gemini CLI no lugar do Antigravity, troque o `kind` do pesquisador para `gemini`
+> com `args` `["--approval-mode","auto_edit"]` e faça login nele uma vez.
