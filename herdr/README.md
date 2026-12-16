@@ -81,6 +81,10 @@ terminal e o herdr mostra o aviso no painel: aprove e a rodada continua.
 
 Abra o herdr (`herdr`) para subir o servidor e, em qualquer terminal:
 
+> Se o Windows disser que "a execução de scripts foi desabilitada", use o atalho `.\rodar.cmd`
+> na raiz do repositório (ele chama o PowerShell com `-ExecutionPolicy Bypass` só para este
+> script), por exemplo `.\rodar.cmd -Modo noticias`.
+
 ```powershell
 cd $HOME\estudos-macro-brasil
 

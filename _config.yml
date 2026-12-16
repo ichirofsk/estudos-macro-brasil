@@ -38,5 +38,6 @@ exclude:
   - pipeline/
   - README.md
   - Gemfile
+  - rodar.cmd
   - Gemfile.lock
   - vendor/
