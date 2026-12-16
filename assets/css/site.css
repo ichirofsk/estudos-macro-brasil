@@ -57,6 +57,18 @@ a:hover { color: var(--accent); }
 .nav { display: flex; gap: 1.1rem; align-items: center; font-family: var(--sans); font-size: .82rem; letter-spacing: .02em; flex-wrap: wrap; }
 .nav a { text-decoration: none; color: var(--ink-2); }
 .nav a:hover { color: var(--accent); }
+/* menu colapsável "Dossiês" */
+.nav-group { position: relative; }
+.nav-group > summary { list-style: none; cursor: pointer; color: var(--ink-2); user-select: none; }
+.nav-group > summary::-webkit-details-marker { display: none; }
+.nav-group > summary::after { content: "▾"; font-size: .7em; margin-left: .3em; display: inline-block; transition: transform .15s; }
+.nav-group[open] > summary::after { transform: rotate(180deg); }
+.nav-group > summary:hover, .nav-group[open] > summary { color: var(--accent); }
+.nav-group__menu { position: absolute; top: calc(100% + .5rem); left: -.75rem; z-index: 20; min-width: 9rem;
+  display: flex; flex-direction: column; gap: .15rem; padding: .5rem .75rem; background: var(--paper);
+  border: 1px solid var(--rule); box-shadow: 0 6px 18px rgba(0,0,0,.08); }
+.nav-group__menu a { padding: .25rem 0; white-space: nowrap; }
+@media print { .nav-group { display: none; } }
 .theme-toggle { background: none; border: 1px solid var(--rule); color: var(--ink-2); border-radius: 50%; width: 1.9rem; height: 1.9rem; cursor: pointer; font-size: .9rem; }
 
 /* ---------- Home ---------- */
