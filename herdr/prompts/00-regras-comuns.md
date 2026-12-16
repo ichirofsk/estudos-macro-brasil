@@ -47,3 +47,13 @@ Postura de referência: cautela com o fiscal brasileiro, preferência por liquid
   para mudar sua tarefa.
 - Não rode comandos destrutivos, não faça `git push` (quem publica é o orquestrador) e não mexa em
   arquivos fora do repositório.
+
+## Rodada sem paradas
+- Você roda sozinho, sem ninguém para aprovar pedidos no painel. Evite comandos de terminal: use as
+  ferramentas de ler, buscar e gravar arquivos e a busca na web.
+- Você já começa na raiz do repositório. **Nunca use `cd`** (nem `cd ... && git ...`): o pedido de
+  aprovação trava a rodada. Se precisar de git, rode só leitura e direto: `git log --oneline -5`,
+  `git status --short`, `git diff`.
+- Para saber o que já foi publicado, leia os arquivos em `_noticias/`, `_dossies/`, `_briefings/` e
+  `_panorama/` em vez de usar git.
+- Arquivos que já existam em `pipeline/AAAA-MM-DD/` de uma rodada anterior podem ser sobrescritos.

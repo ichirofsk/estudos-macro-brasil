@@ -1,10 +1,10 @@
 {
-  "_comentario": "Um agente por painel do herdr. 'kind' é o tipo que o herdr reconhece (claude, grok, gemini) e também o executável. 'args' vai depois de '--' no 'herdr agent start'. 'env' é aplicado ao painel (não vale para o batedor, que usa o painel raiz da aba). Grok e Claude editam arquivos sem pedir (acceptEdits); Claude e Gemini buscam na web sem pedir; qualquer outro comando pede aprovação no herdr.",
+  "_comentario": "Um agente por painel do herdr. 'kind' é o tipo que o herdr reconhece (claude, grok, gemini) e também o executável. 'args' vai depois de '--' no 'herdr agent start'. 'env' é aplicado ao painel (não vale para o batedor, que usa o painel raiz da aba). Grok, Claude e Antigravity rodam em modo auto: o próprio agente aprova o que é seguro e só pede aprovação para o que for arriscado. Claude também busca na web sem pedir.",
   "batedor": {
     "kind": "grok",
     "args": [
       "--permission-mode",
-      "acceptEdits"
+      "auto"
     ],
     "env": {},
     "prompt": "herdr/prompts/01-batedor.md",
@@ -14,7 +14,7 @@
     "kind": "agy",
     "args": [
       "--mode",
-      "accept-edits"
+      "auto"
     ],
     "env": {},
     "prompt": "herdr/prompts/02-pesquisador.md",
@@ -24,7 +24,7 @@
     "kind": "claude",
     "args": [
       "--permission-mode",
-      "acceptEdits",
+      "auto",
       "--allowedTools",
       "WebFetch,WebSearch"
     ],
@@ -38,7 +38,7 @@
     "kind": "claude",
     "args": [
       "--permission-mode",
-      "acceptEdits",
+      "auto",
       "--allowedTools",
       "WebFetch,WebSearch"
     ],
@@ -50,7 +50,7 @@
     "kind": "claude",
     "args": [
       "--permission-mode",
-      "acceptEdits",
+      "auto",
       "--allowedTools",
       "WebFetch,WebSearch"
     ],
@@ -62,7 +62,7 @@
     "kind": "claude",
     "args": [
       "--permission-mode",
-      "acceptEdits",
+      "auto",
       "--allowedTools",
       "WebFetch,WebSearch"
     ],

@@ -137,6 +137,10 @@ function Get-WorkspaceId {
 
 # Fecha abas de rodadas anteriores (label "rodada ...") deste workspace que não têm agente trabalhando.
 function Close-RodadasAntigas($wsId) {
+  # se outra rodada está em andamento (outro rodar-fluxo.ps1 vivo), não fecha nada
+  $outras = @(Get-CimInstance Win32_Process -Filter "Name='powershell.exe' OR Name='pwsh.exe'" -ErrorAction SilentlyContinue |
+    Where-Object { $_.ProcessId -ne $PID -and $_.CommandLine -match 'rodar-fluxo\.ps1' })
+  if ($outras.Count -gt 0) { Write-Etapa 'Outra rodada em andamento: mantenho as abas antigas abertas.'; return }
   $tabs = (Invoke-Herdr tab list --workspace $wsId).result.tabs
   foreach ($t in @($tabs | Where-Object { $_.label -like 'rodada *' })) {
     if ($t.agent_status -in @('working', 'blocked')) {
@@ -308,6 +312,11 @@ $Paineis.GetEnumerator() | ForEach-Object { Write-Etapa ("  {0,-12} {1}" -f $_.K
 Start-Sleep -Seconds 2   # deixa os shells dos painéis chegarem no prompt
 
 foreach ($n in $Paineis.Keys) { Start-Agente $n $Paineis[$n] }
+
+# marcadores .ok de rodadas anteriores do mesmo dia fariam o script pular etapas
+if (-not $SoChecar) {
+  foreach ($n in $Paineis.Keys) { Remove-Item (Join-Path $Pasta ($Agentes.$n.saida + '.ok')) -Force -ErrorAction SilentlyContinue }
+}
 
 if ($SoChecar) {
   Write-Etapa 'Todos os agentes abriram. Fechando a aba de checagem (nenhum prompt foi enviado).'
