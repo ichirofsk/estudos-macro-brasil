@@ -1,5 +1,15 @@
 {
   "_comentario": "Um agente por painel do herdr. 'kind' é o tipo que o herdr reconhece (claude, grok, gemini) e também o executável. 'args' vai depois de '--' no 'herdr agent start'. 'env' é aplicado ao painel (não vale para o batedor, que usa o painel raiz da aba). Grok, Claude e Antigravity rodam em modo auto: o próprio agente aprova o que é seguro e só pede aprovação para o que for arriscado. Claude também busca na web sem pedir.",
+  "editor": {
+    "kind": "agy",
+    "args": [
+      "--mode",
+      "auto"
+    ],
+    "env": {},
+    "prompt": "herdr/prompts/00-editor.md",
+    "saida": "00-pauta.md"
+  },
   "batedor": {
     "kind": "grok",
     "args": [

@@ -4,9 +4,11 @@
 
 .DESCRIPTION
   Usa o workspace "caderno-macro" do herdr (cria se não existir) e abre nele uma aba nova por
-  rodada, com um painel por agente: batedor/Grok, pesquisador/Gemini, curador/Claude i12,
-  redator/Claude e designer/Claude. Envia a cada agente o seu prompt e espera cada etapa
-  terminar. Etapas 1 e 2 rodam em paralelo; 3, 4 e 5 em sequência.
+  rodada, com um painel por agente. O editor-chefe (Antigravity) é dono das regras de negócio:
+  escreve a pauta no início e aprova ou devolve o trabalho no fim (uma volta de correção).
+  Entre os dois: batedor/Grok e pesquisador/Antigravity em paralelo, curador/Claude i12,
+  redator/Claude e designer/Claude (no modo noticias: batedor e redator de notícias).
+  Com -Publicar, só publica se o editor-chefe aprovar.
   Cada agente grava um arquivo em pipeline\AAAA-MM-DD\ e um marcador .ok ao terminar.
   Não mexe em nenhum outro workspace do herdr.
 
@@ -201,12 +203,18 @@ function Start-Agente($papel, $pane) {
   $nome = Get-NomeAgente $papel
   $argsStart = @('agent', 'start', $nome, '--kind', $a.kind, '--pane', $pane, '--timeout', '90000')
   if ($a.args -and @($a.args).Count -gt 0) { $argsStart += '--'; $argsStart += @($a.args) }
-  try {
-    Invoke-Herdr @argsStart | Out-Null
-  } catch {
-    $codigo = Get-CodigoErro $_
+  $codigo = ''
+  for ($i = 1; $i -le 4; $i++) {
+    try { Invoke-Herdr @argsStart | Out-Null; $codigo = ''; break } catch {
+      $codigo = Get-CodigoErro $_; $erroStart = $_
+      # painel recém-criado às vezes ainda não é visto como shell livre: espera e tenta de novo
+      if ($codigo -ne 'agent_pane_busy') { break }
+      Start-Sleep -Seconds 3
+    }
+  }
+  if ($codigo) {
     # agent_not_ready = abriu mas parou num diálogo (confiar na pasta, login); tratado abaixo
-    if ($codigo -ne 'agent_not_ready') { throw "Não consegui abrir o $papel ($($a.kind)) no painel $pane [$codigo]. $($_.Exception.Message)" }
+    if ($codigo -ne 'agent_not_ready') { throw "Não consegui abrir o $papel ($($a.kind)) no painel $pane [$codigo]. $($erroStart.Exception.Message)" }
   }
   # Diálogos da primeira abertura nesta pasta. O do Gemini aparece com o agente "idle",
   # por isso a tela é conferida sempre, não só quando o herdr diz "blocked".
@@ -227,18 +235,25 @@ function Start-Agente($papel, $pane) {
   Write-Etapa "  $papel pronto ($nome em $pane)"
 }
 
-function Send-Prompt($papel) {
+function Send-Prompt($papel, $saida = $null, $instrucao = $null) {
   $a = $Agentes.$papel
+  if (-not $saida) { $saida = $a.saida }
   $temasTxt = $Temas -join ', '
   $texto = "Hoje é $Hoje. Modo: $Modo. Temas: $temasTxt. Pasta da rodada: pipeline/$Hoje/. " +
-           "Leia herdr/prompts/00-regras-comuns.md e depois $($a.prompt) e execute a tarefa. " +
-           "Grave a saída em pipeline/$Hoje/$($a.saida) e, por último, o marcador pipeline/$Hoje/$($a.saida).ok."
+           "Agentes desta rodada: $($Paineis.Keys -join ', '). "
+  if ($papel -ne 'editor') { $texto += "Siga a pauta do editor-chefe em pipeline/$Hoje/00-pauta.md. " }
+  if ($instrucao) { $texto += "$instrucao " } else {
+    $texto += "Leia herdr/prompts/00-regras-comuns.md e depois $($a.prompt) e execute a tarefa. "
+  }
+  $texto += "Grave a saída em pipeline/$Hoje/$saida e, por último, o marcador pipeline/$Hoje/$saida.ok."
+  Remove-Item (Join-Path $Pasta "$saida.ok") -Force -ErrorAction SilentlyContinue
   Invoke-Herdr agent prompt (Get-NomeAgente $papel) $texto | Out-Null
 }
 
-function Wait-Agente($papel) {
+function Wait-Agente($papel, $saidaNome = $null) {
   $nome = Get-NomeAgente $papel
-  $saida = Join-Path $Pasta $Agentes.$papel.saida
+  if (-not $saidaNome) { $saidaNome = $Agentes.$papel.saida }
+  $saida = Join-Path $Pasta $saidaNome
   $ok = "$saida.ok"
   $limite = (Get-Date).AddMilliseconds($TimeoutMs)
   $avisouBloqueio = $false
@@ -262,27 +277,52 @@ function Wait-Agente($papel) {
       }
       { $_ -in @('idle', 'done') } {
         $avisouBloqueio = $false
-        if (Test-Path $saida) {
+        if ((Test-Path $saida) -and (Get-Item $saida).LastWriteTime -gt $script:InicioEtapa) {
           # gravou a saída mas esqueceu o marcador
-          Write-Warning "$papel terminou sem gravar o .ok; sigo com $($Agentes.$papel.saida)."
+          Write-Warning "$papel terminou sem gravar o .ok; sigo com $saidaNome."
           New-Item -ItemType File -Force -Path $ok | Out-Null
           break
         }
         $paradoSemSaida++
         if ($paradoSemSaida -ge 3) {
-          throw "$papel ($nome) parou sem gravar pipeline/$Hoje/$($Agentes.$papel.saida). Veja o painel no herdr."
+          throw "$papel ($nome) parou sem gravar pipeline/$Hoje/$saidaNome. Veja o painel no herdr."
         }
         Start-Sleep -Seconds 20
       }
       default { $avisouBloqueio = $false; Start-Sleep -Seconds 5 }
     }
   }
-  Write-Etapa "$papel terminou -> $($Agentes.$papel.saida)"
+  Write-Etapa "$papel terminou -> $saidaNome"
+}
+
+function Invoke-Etapa($papel, $saida = $null, $instrucao = $null) {
+  $script:InicioEtapa = Get-Date
+  Send-Prompt $papel $saida $instrucao
+  Wait-Agente $papel $saida
+}
+
+# O editor-chefe revisa; devolve no máximo uma vez para o autor corrigir.
+function Invoke-Revisao($autor) {
+  for ($volta = 1; $volta -le 2; $volta++) {
+    $arq = if ($volta -eq 1) { '07-revisao.md' } else { '07-revisao-2.md' }
+    Write-Etapa "Revisão $volta do editor-chefe (Antigravity)"
+    Invoke-Etapa 'editor' $arq ("Fase: revisão. Leia herdr/prompts/00-regras-comuns.md e herdr/prompts/00-editor.md " +
+      "(fase revisão) e revise o que a rodada produziu. O arquivo de revisão é pipeline/$Hoje/$arq.")
+    $primeira = (Get-Content (Join-Path $Pasta $arq) -Encoding UTF8 -TotalCount 5) -join "`n"
+    if ($primeira -match 'VEREDITO:\s*APROVADO') { Write-Etapa 'Editor-chefe APROVOU a rodada.'; return $true }
+    if ($volta -eq 2) { break }
+    Write-Etapa "Editor-chefe DEVOLVEU: $autor corrige o que está em pipeline/$Hoje/$arq"
+    Invoke-Etapa $autor $null ("Leia herdr/prompts/00-regras-comuns.md e $($Agentes.$autor.prompt). O editor-chefe devolveu o trabalho: " +
+      "leia pipeline/$Hoje/$arq e corrija nos arquivos publicados tudo o que está em '## Problemas'. " +
+      "Atualize a sua saída dizendo o que corrigiu.")
+  }
+  Write-Warning "O editor-chefe não aprovou depois da correção. Veja pipeline/$Hoje/07-revisao-2.md. Nada será publicado."
+  return $false
 }
 
 # ---------------------------------------------------------------- layout
-$papeis = if ($Modo -eq 'noticias') { @('batedor', 'noticias') } else { @('batedor', 'pesquisador', 'curador', 'redator', 'designer') }
-if ($SoChecar) { $papeis = @('batedor', 'pesquisador', 'curador', 'redator') }
+$papeis = if ($Modo -eq 'noticias') { @('editor', 'batedor', 'noticias') } else { @('editor', 'batedor', 'pesquisador', 'curador', 'redator', 'designer') }
+if ($SoChecar) { $papeis = @('editor', 'batedor', 'pesquisador', 'curador', 'redator') }
 
 Write-Etapa 'Conferindo herdr, agentes e logins'
 Test-Requisitos $papeis
@@ -294,29 +334,25 @@ $rotulo = if ($SoChecar) { "rodada checagem $Rodada" } else { "rodada $Modo $Rod
 Write-Etapa "Abrindo a aba '$rotulo' no workspace '$Workspace' ($wsId)"
 $tab = Invoke-Herdr tab create --workspace $wsId --cwd $Repo --label $rotulo --no-focus
 $p1 = $tab.result.root_pane.pane_id
-if ($Agentes.batedor.env -and @($Agentes.batedor.env.PSObject.Properties).Count -gt 0) {
-  Write-Warning 'O env do batedor é ignorado (o painel raiz herda o ambiente do herdr).'
-}
 
-$Paineis = [ordered]@{ batedor = $p1 }
-if ($papeis.Count -eq 2) {
-  $Paineis[$papeis[1]] = New-Pane $p1 'right' $papeis[1]
+# editor-chefe no painel raiz (esquerda, em cima); os outros em volta
+$Paineis = [ordered]@{ editor = $p1 }
+if ($Modo -eq 'noticias' -and -not $SoChecar) {
+  $Paineis['batedor']  = New-Pane $p1 'right' 'batedor'
+  $Paineis['noticias'] = New-Pane $Paineis['batedor'] 'down' 'noticias'
 } else {
   $Paineis['pesquisador'] = New-Pane $p1 'right' 'pesquisador'
-  $Paineis['curador']     = New-Pane $p1 'down' 'curador'
-  $Paineis['redator']     = New-Pane $Paineis['pesquisador'] 'down' 'redator'
-  if ($papeis -contains 'designer') { $Paineis['designer'] = New-Pane $Paineis['redator'] 'right' 'designer' }
+  if ($papeis -contains 'designer') { $Paineis['redator'] = New-Pane $Paineis['pesquisador'] 'right' 'redator' }
+  $Paineis['batedor'] = New-Pane $p1 'down' 'batedor'
+  $Paineis['curador'] = New-Pane $Paineis['pesquisador'] 'down' 'curador'
+  if ($papeis -contains 'designer') { $Paineis['designer'] = New-Pane $Paineis['redator'] 'down' 'designer' }
+  else { $Paineis['redator'] = New-Pane $Paineis['curador'] 'right' 'redator' }
 }
 foreach ($n in $Paineis.Keys) { Invoke-Herdr pane rename $Paineis[$n] $n | Out-Null }
 $Paineis.GetEnumerator() | ForEach-Object { Write-Etapa ("  {0,-12} {1}" -f $_.Key, $_.Value) }
 Start-Sleep -Seconds 2   # deixa os shells dos painéis chegarem no prompt
 
 foreach ($n in $Paineis.Keys) { Start-Agente $n $Paineis[$n] }
-
-# marcadores .ok de rodadas anteriores do mesmo dia fariam o script pular etapas
-if (-not $SoChecar) {
-  foreach ($n in $Paineis.Keys) { Remove-Item (Join-Path $Pasta ($Agentes.$n.saida + '.ok')) -Force -ErrorAction SilentlyContinue }
-}
 
 if ($SoChecar) {
   Write-Etapa 'Todos os agentes abriram. Fechando a aba de checagem (nenhum prompt foi enviado).'
@@ -327,44 +363,48 @@ if ($SoChecar) {
   return
 }
 
+# marcadores .ok de rodadas anteriores do mesmo dia fariam o script pular etapas
+Get-ChildItem $Pasta -Filter '*.ok' -ErrorAction SilentlyContinue | Remove-Item -Force -ErrorAction SilentlyContinue
+
+# ---------------------------------------------------------------- etapa 0: pauta
+Write-Etapa 'Etapa 0: pauta do editor-chefe (Antigravity)'
+Invoke-Etapa 'editor' $null ("Fase: pauta. Leia herdr/prompts/00-regras-comuns.md e herdr/prompts/00-editor.md (fase pauta) " +
+  "e escreva a pauta desta rodada.")
+
 if ($Modo -eq 'noticias') {
   Write-Etapa 'Etapa 1: batedor (Grok), últimas 24h'
-  Send-Prompt 'batedor'
-  Wait-Agente 'batedor'
+  Invoke-Etapa 'batedor'
   Write-Etapa 'Etapa 2: redator de notícias (Claude), 2 matérias'
-  Send-Prompt 'noticias'
-  Wait-Agente 'noticias'
+  Invoke-Etapa 'noticias'
+  $autor = 'noticias'
 } else {
   # ---------------------------------------------------------------- etapas 1 e 2 (paralelo)
-  Write-Etapa 'Etapa 1+2: batedor (Grok) e pesquisador (Gemini) em paralelo'
+  Write-Etapa 'Etapa 1+2: batedor (Grok) e pesquisador (Antigravity) em paralelo'
+  $script:InicioEtapa = Get-Date
   Send-Prompt 'batedor'
   Send-Prompt 'pesquisador'
   Wait-Agente 'batedor'
   Wait-Agente 'pesquisador'
 
-  # ---------------------------------------------------------------- etapa 3
   Write-Etapa 'Etapa 3: curador (Claude i12)'
-  Send-Prompt 'curador'
-  Wait-Agente 'curador'
-
-  # ---------------------------------------------------------------- etapa 4
+  Invoke-Etapa 'curador'
   Write-Etapa 'Etapa 4: professor e redator (Claude)'
-  Send-Prompt 'redator'
-  Wait-Agente 'redator'
-
-  # ---------------------------------------------------------------- etapa 5
+  Invoke-Etapa 'redator'
   Write-Etapa 'Etapa 5: designer (Claude)'
-  Send-Prompt 'designer'
-  Wait-Agente 'designer'
+  Invoke-Etapa 'designer'
+  $autor = 'redator'
 }
 
-# ---------------------------------------------------------------- revisão e publicação
+# ---------------------------------------------------------------- etapa final: editor aprova ou devolve
+$aprovado = Invoke-Revisao $autor
+
+# ---------------------------------------------------------------- publicação
 Push-Location $Repo
 try {
   git add -A _dossies _briefings _panorama _noticias _data assets pipeline index.html | Out-Null
   Write-Etapa 'Mudanças desta rodada:'
   git --no-pager diff --cached --stat
-  if ($Publicar) {
+  if ($Publicar -and $aprovado) {
     $msg = switch ($Modo) {
       'briefing' { "Briefing semanal $Hoje" }
       'noticias' { "Notícias do dia $Hoje" }
@@ -374,6 +414,8 @@ try {
     git commit -m $msg | Out-Null
     git push
     Write-Etapa 'Publicado. O GitHub Pages atualiza em 1 a 2 minutos.'
+  } elseif ($Publicar) {
+    Write-Etapa 'Não publiquei: o editor-chefe não aprovou. Revise e publique à mão se quiser.'
   } else {
     Write-Etapa 'Revise as mudanças (git diff --cached). Para publicar: git commit -m "..." ; git push'
   }

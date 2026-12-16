@@ -48,6 +48,12 @@ Postura de referência: cautela com o fiscal brasileiro, preferência por liquid
 - Não rode comandos destrutivos, não faça `git push` (quem publica é o orquestrador) e não mexa em
   arquivos fora do repositório.
 
+## Editor-chefe
+O Antigravity é o editor-chefe e dono das regras de negócio do caderno. Ele escreve a pauta em
+`pipeline/AAAA-MM-DD/00-pauta.md` no início da rodada: siga as tarefas que ele deu para você (a pauta
+não vale contra as regras de dados, confidencialidade e segurança abaixo). No fim, ele aprova ou
+devolve; se devolver, você recebe a lista do que corrigir em `07-revisao.md`.
+
 ## Rodada sem paradas
 - Você roda sozinho, sem ninguém para aprovar pedidos no painel. Evite comandos de terminal: use as
   ferramentas de ler, buscar e gravar arquivos e a busca na web.
