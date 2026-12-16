@@ -28,6 +28,10 @@
 .PARAMETER Workspace
   Nome (label) do workspace do herdr onde as rodadas acontecem. Padrão: caderno-macro.
 
+.PARAMETER Retomar
+  Continua a última rodada deste modo (mesma aba e mesmos agentes) se o script tiver parado no
+  meio: pula as etapas que já têm .ok e espera a etapa em andamento sem reenviar o prompt.
+
 .PARAMETER SoChecar
   Só confere herdr, agentes e logins, abre os agentes numa aba de teste e fecha. Não envia
   nenhum prompt (não gasta créditos).
@@ -44,7 +48,8 @@ param(
   [switch] $Publicar,
   [int] $TimeoutMinutos = 45,
   [string] $Workspace = 'caderno-macro',
-  [switch] $SoChecar
+  [switch] $SoChecar,
+  [switch] $Retomar
 )
 
 $ErrorActionPreference = 'Stop'
@@ -258,6 +263,7 @@ function Wait-Agente($papel, $saidaNome = $null) {
   $limite = (Get-Date).AddMilliseconds($TimeoutMs)
   $avisouBloqueio = $false
   $paradoSemSaida = 0
+  $telaAnterior = ''
   while (-not (Test-Path $ok)) {
     if ((Get-Date) -gt $limite) { throw "Tempo esgotado ($TimeoutMinutos min) esperando $papel ($nome)." }
     try { Invoke-Herdr agent wait $nome --timeout 60000 | Out-Null } catch {
@@ -265,8 +271,18 @@ function Wait-Agente($papel, $saidaNome = $null) {
       if ($codigo -eq 'agent_not_found') { throw "O agente $papel ($nome) fechou antes de terminar. Veja o painel no herdr." }
     }
     if (Test-Path $ok) { break }
-    $estado = ''
-    try { $estado = (Invoke-Herdr agent get $nome).result.agent.agent_status } catch { }
+    $estado = ''; $painel = ''
+    try { $ag = (Invoke-Herdr agent get $nome).result.agent; $estado = $ag.agent_status; $painel = $ag.pane_id } catch { }
+    # O Grok (e às vezes o Antigravity) aparece "idle" enquanto ainda pensa ou roda subtarefas.
+    # Se a tela mudou desde a última olhada, o agente ainda está trabalhando.
+    if ($estado -in @('idle', 'done') -and $painel) {
+      $tela = (& herdr pane read $painel --source visible --lines 40 2>$null) -join "`n"
+      if ($tela -ne $telaAnterior -or $tela -match 'Thinking|Running|Responding|Waiting for response|esc to (cancel|interrupt)') {
+        $telaAnterior = $tela; $paradoSemSaida = 0
+        Start-Sleep -Seconds 15
+        continue
+      }
+    }
     switch ($estado) {
       'blocked' {
         if (-not $avisouBloqueio) {
@@ -297,6 +313,19 @@ function Wait-Agente($papel, $saidaNome = $null) {
 
 function Invoke-Etapa($papel, $saida = $null, $instrucao = $null) {
   $script:InicioEtapa = Get-Date
+  if ($Retomar) {
+    $nomeSaida = if ($saida) { $saida } else { $Agentes.$papel.saida }
+    if (Test-Path (Join-Path $Pasta "$nomeSaida.ok")) { Write-Etapa "  $papel já tinha terminado ($nomeSaida); pulo"; return }
+    if (-not $script:RetomouEmAndamento) {
+      # a primeira etapa sem .ok é a que estava em andamento quando o script parou
+      $script:RetomouEmAndamento = $true
+      # a etapa em andamento começou quando a anterior terminou (o .ok mais recente)
+      $ultimoOk = Get-ChildItem $Pasta -Filter '*.ok' | Sort-Object LastWriteTime | Select-Object -Last 1
+      $script:InicioEtapa = if ($ultimoOk) { $ultimoOk.LastWriteTime } else { (Get-Date).AddHours(-3) }
+      Wait-Agente $papel $saida
+      return
+    }
+  }
   Send-Prompt $papel $saida $instrucao
   Wait-Agente $papel $saida
 }
@@ -329,6 +358,18 @@ Test-Requisitos $papeis
 New-Item -ItemType Directory -Force -Path $Pasta | Out-Null
 
 $wsId = Get-WorkspaceId
+if ($Retomar) {
+  $ultima = @((Invoke-Herdr tab list --workspace $wsId).result.tabs | Where-Object { $_.label -match "^rodada $Modo \d{4}$" }) |
+    Sort-Object { [int]$_.number } | Select-Object -Last 1
+  if (-not $ultima) { throw "Não achei nenhuma aba 'rodada $Modo HHMM' no workspace '$Workspace' para retomar." }
+  $Rodada = ($ultima.label -split ' ')[-1]
+  Write-Etapa "Retomando a aba '$($ultima.label)'"
+  $Paineis = [ordered]@{}
+  foreach ($n in $papeis) {
+    try { $Paineis[$n] = (Invoke-Herdr agent get (Get-NomeAgente $n)).result.agent.pane_id }
+    catch { throw "O agente $(Get-NomeAgente $n) não está mais aberto; rode sem -Retomar." }
+  }
+} else {
 Close-RodadasAntigas $wsId
 $rotulo = if ($SoChecar) { "rodada checagem $Rodada" } else { "rodada $Modo $Rodada" }
 Write-Etapa "Abrindo a aba '$rotulo' no workspace '$Workspace' ($wsId)"
@@ -365,6 +406,7 @@ if ($SoChecar) {
 
 # marcadores .ok de rodadas anteriores do mesmo dia fariam o script pular etapas
 Get-ChildItem $Pasta -Filter '*.ok' -ErrorAction SilentlyContinue | Remove-Item -Force -ErrorAction SilentlyContinue
+}
 
 # ---------------------------------------------------------------- etapa 0: pauta
 Write-Etapa 'Etapa 0: pauta do editor-chefe (Antigravity)'
