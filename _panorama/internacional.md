@@ -3,7 +3,7 @@ title: "Mundo: guerra, petróleo e um Fed que voltou a subir juros"
 dek: "2026 começou com euforia de IA e ouro recorde e termina com Treasuries perto de 5%, dólar forte e a bolsa americana quase zerando o ano. O custo de capital global está alto, e isso muda a conta de quem investe fora."
 escopo: "Mercado internacional"
 ordem: 2
-atualizado: 2026-12-22
+atualizado: 2026-12-25
 figuras:
   - label: "Fed funds"
     valor: "4,00–4,25%"
@@ -50,6 +50,7 @@ Para um investidor brasileiro, o cenário externo importa por dois canais. Prime
 <li><time>16/12</time><div class="ev"><span class="tag">China</span><strong>Juro de 10 anos da China em mínima recorde</strong><span>Sinal de demanda fraca e pressão deflacionária, na contramão do Ocidente.</span></div></li>
 <li><time>17–18/12</time><div class="ev"><span class="tag">Agenda</span><strong>BCE, Banco da Inglaterra e Banco do Japão devem subir juros</strong><span>Aperto sincronizado no mundo rico.</span></div></li>
 <li class="big"><time>21/12</time><div class="ev"><span class="tag">Geopolítica</span><strong>Congresso dos EUA aprova lei que aperta venda de chips à China (331 × 0 na Câmara)</strong><span>Texto alcança também máquinas de fabricação e aguarda decisão de Trump; Pequim promete contramedidas.</span></div></li>
+<li class="big"><time>23–24/12</time><div class="ev"><span class="tag">Geopolítica</span><strong>EUA e China estendem a trégua comercial até 10/07/2027; Trump diz que sancionará a lei dos chips</strong><span>Terras raras seguem fluindo por ora, mas Pequim promete contramedidas se a lei entrar em vigor.</span></div></li>
 </ol>
 
 ## Análise geopolítica
@@ -122,4 +123,6 @@ Com juros altos no mundo todo, **internacionalizar não significa comprar risco 
 <li>Adital. <a href="https://www.adital.org.br/2026/09/petroleo-us-100-e-guerra-naval-total-o.html">Escalada naval no Golfo</a> (09/09/2026, artigo de opinião; detalhes não confirmados).</li>
 <li>Boletim Nacional. <a href="https://boletimnacional.com.br/2026/12/13/a-agenda-economica-de-14-a-18-de-dezembro-de-2026/">Agenda econômica de 14 a 18 de dezembro</a>.</li>
 <li>Al Jazeera. <a href="https://www.aljazeera.com/news/2026/12/21/us-house-votes-to-tighten-ai-chip-exports-to-china-amid-nvidia-scandal">US House votes to tighten AI chip exports to China</a> (21/12/2026).</li>
+<li>AP/GPB. <a href="https://www.gpb.org/news/2026/12/24/us-and-china-agree-extend-their-trade-truce-for-6-months-until-july">U.S. and China agree to extend their trade truce for 6 months</a> (24/12/2026).</li>
+<li>Reuters/Yahoo. <a href="https://www.yahoo.com/news/articles/trump-sign-chip-export-controls-175733438.html">Trump to sign bill restricting China's access to AI chips</a> (24/12/2026).</li>
 </ol>
