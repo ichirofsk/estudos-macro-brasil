@@ -3,7 +3,7 @@ title: "Mundo: guerra, petróleo e um Fed que voltou a subir juros"
 dek: "2026 começou com euforia de IA e ouro recorde e termina com Treasuries perto de 5%, dólar forte e a bolsa americana quase zerando o ano. O custo de capital global está alto, e isso muda a conta de quem investe fora."
 escopo: "Mercado internacional"
 ordem: 2
-atualizado: 2026-12-25
+atualizado: 2026-12-28
 figuras:
   - label: "Fed funds"
     valor: "4,00–4,25%"
@@ -51,6 +51,7 @@ Para um investidor brasileiro, o cenário externo importa por dois canais. Prime
 <li><time>17–18/12</time><div class="ev"><span class="tag">Agenda</span><strong>BCE, Banco da Inglaterra e Banco do Japão devem subir juros</strong><span>Aperto sincronizado no mundo rico.</span></div></li>
 <li class="big"><time>21/12</time><div class="ev"><span class="tag">Geopolítica</span><strong>Congresso dos EUA aprova lei que aperta venda de chips à China (331 × 0 na Câmara)</strong><span>Texto alcança também máquinas de fabricação e aguarda decisão de Trump; Pequim promete contramedidas.</span></div></li>
 <li class="big"><time>23–24/12</time><div class="ev"><span class="tag">Geopolítica</span><strong>EUA e China estendem a trégua comercial até 10/07/2027; Trump diz que sancionará a lei dos chips</strong><span>Terras raras seguem fluindo por ora, mas Pequim promete contramedidas se a lei entrar em vigor.</span></div></li>
+<li class="big"><time>27–28/12</time><div class="ev"><span class="tag">Geopolítica</span><strong>EUA atacam instalações militares no porto de Havana; lei dos chips vai valer sem a assinatura de Trump</strong><span>Dólar sobe e futuros de Nova York caem; petróleo quase estável. Autoridades americanas falam em ação limitada. Trump recuou da sanção, mas não vetará a lei.</span></div></li>
 </ol>
 
 ## Análise geopolítica
@@ -125,4 +126,6 @@ Com juros altos no mundo todo, **internacionalizar não significa comprar risco 
 <li>Al Jazeera. <a href="https://www.aljazeera.com/news/2026/12/21/us-house-votes-to-tighten-ai-chip-exports-to-china-amid-nvidia-scandal">US House votes to tighten AI chip exports to China</a> (21/12/2026).</li>
 <li>AP/GPB. <a href="https://www.gpb.org/news/2026/12/24/us-and-china-agree-extend-their-trade-truce-for-6-months-until-july">U.S. and China agree to extend their trade truce for 6 months</a> (24/12/2026).</li>
 <li>Reuters/Yahoo. <a href="https://www.yahoo.com/news/articles/trump-sign-chip-export-controls-175733438.html">Trump to sign bill restricting China's access to AI chips</a> (24/12/2026).</li>
+<li>ABC News. <a href="https://abcnews.com/International/us-launches-precision-strike-cuba-trump/story?id=139204908">US launches "precision strike against Cuba," Trump says</a> (28/12/2026).</li>
+<li>ABC News. <a href="https://abcnews.com/Politics/trump-sign-chip-export-control-bill-become-law/story?id=139199507">Trump says he won't sign chip export control bill but will let it become law</a> (27/12/2026).</li>
 </ol>
